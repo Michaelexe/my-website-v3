@@ -1,0 +1,75 @@
+[
+  {
+    "name": "Locaro",
+    "stack": ["React", "Express", "PostgreSQL"],
+    "description": "A hyperlocal eCommerce platform that allows local stores to sell their products online to customers around them. Integrated payment services, Elastic Search, maps, and more!",
+    "image": "locaro.jpg",
+    "markdown": "locaro.md",
+    "screenshots": ["locaro/1.png", "locaro/2.png", "locaro/3.png"],
+    "videoLink": "https://www.youtube.com/embed/MJAl7PDZScc"
+  },
+  {
+    "name": "FitChek",
+    "stack": ["Flutter", "Firebase", "Python"],
+    "description": "A social media app built around fashion and rating outfits. Applied a computer vision model to extract more data from each outfit, and personalization algorithms for a better feed.",
+    "image": "fitchek.png",
+    "markdown": "fitchek.md",
+    "screenshots": [
+      "fitchek/1.png",
+      "fitchek/2.png",
+      "fitchek/3.png",
+      "fitchek/4.png",
+      "fitchek/5.png",
+      "fitchek/6.png"
+    ]
+  },
+  {
+    "name": "SyncSpace (Mobile)",
+    "stack": ["Flutter", "Firebase"],
+    "description": "A calendar app that allows you to share your whole (or part) schedule among friends, family and coworkers. Making planning with busy schedules a lot more easier!",
+    "image": "sync-space.png",
+    "markdown": "sync-space-mobile.md",
+    "screenshots": [
+      "sync-space-mobile/1.png",
+      "sync-space-mobile/2.png",
+      "sync-space-mobile/3.png",
+      "sync-space-mobile/4.png",
+      "sync-space-mobile/5.png",
+      "sync-space-mobile/6.png",
+      "sync-space-mobile/7.png",
+      "sync-space-mobile/8.png",
+      "sync-space-mobile/9.png",
+      "sync-space-mobile/10.png"
+    ]
+  },
+  {
+    "name": "Site Tracking Extension",
+    "stack": ["React", "Jakarta"],
+    "description": "A Chrome Extension that keeps track of the time you spend on each application"
+  },
+  {
+    "name": "Sky White North - Website",
+    "stack": ["React"],
+    "description": "An Immigration company landing page website to showcase their services, testimonials and contact. Created detailed and dedicated pages for each service and integrated calendly for bookings."
+  },
+  {
+    "name": "CJS Performance - Website",
+    "stack": ["HTML", "CSS", "JavaScript"],
+    "description": "An Immigration company landing page website to showcase their services, testimonials and contact. Created detailed and dedicated pages for each service and integrated calendly for bookings."
+  },
+  {
+    "name": "Level Up - HackHive 2023",
+    "stack": ["React", "Express", "PostgreSQL", "Azure"],
+    "description": "A forum web application focused on constructive criticism and self improvement. Implemented sentiment analysis on each post and reply to discourage destructive criticism."
+  },
+  {
+    "name": "HealthSync - HackHive 2024",
+    "stack": ["Next.js", "TailwindCSS"],
+    "description": "A medical documentation platform designed to streamline patient intake and clinical charting. It leverages AI-powered NLPs to provide structured, real-time medical records through an intuitive interface for healthcare professionals."
+  },
+  {
+    "name": "EasyConnect - Hackville 2023",
+    "stack": ["React Native", "Flask", "Tkinter"],
+    "description": "A mobile and desktop app that allows the user to perform tasks on their computer through their phone. This includes controlling volume and brightness, opening apps, and playing music."
+  }
+]
