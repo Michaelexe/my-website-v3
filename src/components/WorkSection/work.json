@@ -1,4 +1,16 @@
 {
+  "rbc": {
+    "organization": "Royal Bank of Canada",
+    "position": "Backend Developer (Co-op)",
+    "start_date": "Jan 2026",
+    "end_date": "April 2026",
+    "description": [
+      "Payment Engine: Helped add a new payment flow and service using Scala, Akka and Kafka.",
+      "Built a full-stack testing app (Next.js) unifying Docker logs, Postman collections, editable payment XML uploaded via S3, and a database viewer, cutting local testing effort by 80%.",
+      "Payment Operations Data Store: Maintained the microservice built for each payment engine, delivering project work and compliance requirements; later expanded to reconciliation and engine work.",
+      "Merged per-engine Kafka consumer test repositories into one app; built a library adding a failed-publish replay endpoint to each microservice, reusing its producer."
+    ]
+  },
   "ta": {
     "organization": "Ontario Tech University",
     "position": "Teaching Assistant",
@@ -41,7 +53,6 @@
     "end_date": "Present",
     "description": [
       "Locaro is a hyperlocal eCommerce platform that allows nearby shops and stores to sell their products online through us.",
-
       "Founded and developed a hyperlocal eCommerce platform, allowing small shops to sell their products online and deliver within 30-40 minutes.",
       "Awarded the Best Student Start-up Award for the academic year 2022-2023 at VITAP.",
       "Completed the MVP within a tight deadline of 4 months by working 12 hours daily."
