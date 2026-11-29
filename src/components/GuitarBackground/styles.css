@@ -160,11 +160,9 @@ body.scrolled .stage-lights {
   }
 }
 
-@media (max-width: 800px) {
+/* no sound on phones/tablets: hide the toggle so audio can't be enabled */
+@media (max-width: 800px), (hover: none) and (pointer: coarse) {
   .sound-toggle {
-    left: 12px;
-    bottom: 12px;
-    padding: 7px 12px;
-    font-size: 13px;
+    display: none;
   }
 }
