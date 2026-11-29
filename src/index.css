@@ -27,6 +27,20 @@ body {
   height: 100%;
   overflow-y: scroll;
   overflow-x: hidden;
+  /* Scroll position is managed per-route in AnimatedRoutes; the browser's
+     anchoring would otherwise "correct" it while the page settles. */
+  overflow-anchor: none;
+}
+
+/* containing block for the outgoing page during route transitions */
+#blur-wrapper {
+  position: relative;
+}
+
+/* the incoming page always paints above the one animating out */
+[data-route-key] {
+  position: relative;
+  z-index: 1;
 }
 
 
