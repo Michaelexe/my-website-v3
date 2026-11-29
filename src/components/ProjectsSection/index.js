@@ -7,41 +7,54 @@ import "swiper/css/grid";
 import "swiper/css/pagination";
 
 import data from "../../assets/projects.json";
-import { useState } from "react";
 import { Link } from "react-router-dom";
 
 function ProjectsSection() {
-  const [projectList, setProjectList] = useState(data);
+  const projectList = data;
   return (
-    <div className="section">
+    <div className="section" id="thirdPage">
       <div className="project-container">
         <div className="project-topbar">
           <h1 className="HTMLTags">{"<projects>"}</h1>
-          <button>
+          <button type="button" aria-label="Project layout options">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
               <path d="M400-240v-80h160v80H400ZM240-440v-80h480v80H240ZM120-640v-80h720v80H120Z" />
             </svg>
           </button>
         </div>
         <Swiper
-          slidesPerView={2}
-          grid={{
-            rows: 2,
-            fill: "row",
+          breakpoints={{
+            0: {
+              slidesPerView: 1,
+              slidesPerGroup: 1,
+              grid: {
+                rows: 1,
+                fill: "row",
+              },
+              spaceBetween: 18,
+            },
+            900: {
+              slidesPerView: 2,
+              slidesPerGroup: 2,
+              grid: {
+                rows: 2,
+                fill: "row",
+              },
+              spaceBetween: 30,
+            },
           }}
-          spaceBetween={30}
           pagination={{
             clickable: true,
           }}
           modules={[Grid, Pagination]}
           className="projects-swiper"
-          slidesPerGroup={2}
         >
           {projectList.map((project) => {
             return (
               <SwiperSlide
+                key={project.name}
                 style={{
-                  backgroundImage: `url(/assets/projectIcon/${project.image})`,
+                  backgroundImage: `url(${process.env.PUBLIC_URL}/assets/projectIcon/${project.image})`,
                 }}
                 className="project-slide"
               >
@@ -50,7 +63,7 @@ function ProjectsSection() {
                   <p>{project.description}</p>
                   <div className="stacks">
                     {project.stack.map((stack) => (
-                      <div>{stack}</div>
+                      <div key={stack}>{stack}</div>
                     ))}
                   </div>
                 </Link>

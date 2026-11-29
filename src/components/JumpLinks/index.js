@@ -1,20 +1,26 @@
 import React from "react";
 
+import useJumpTo from "../../hooks/useJumpTo";
 import "./styles.css";
 
+const LINKS = [
+  { id: "firstPage", label: "Intro" },
+  { id: "secondPage", label: "Work" },
+  { id: "thirdPage", label: "Projects" },
+];
+
 function JumpLinks() {
+  const jumpTo = useJumpTo();
   return (
     <div className="jumpLinksDiv">
       <ol className="flex">
-        <li>
-          <a href="#firstPage">Intro</a>
-        </li>
-        <li>
-          <a href="#secondPage">Work</a>
-        </li>
-        <li>
-          <a href="#thirdPage">Projects</a>
-        </li>
+        {LINKS.map(({ id, label }) => (
+          <li key={id}>
+            <a href={`/#${id}`} onClick={(e) => jumpTo(e, id)}>
+              {label}
+            </a>
+          </li>
+        ))}
       </ol>
     </div>
   );

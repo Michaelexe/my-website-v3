@@ -8,28 +8,41 @@
 .project-topbar {
   display: flex;
   align-items: center;
+  gap: 16px;
 }
 
 .project-topbar button {
   margin-left: auto;
-  background-color: var(--color-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background-color: rgba(17, 34, 64, 0.95);
   color: var(--color-3);
-  border-radius: 5px;
-  padding: 5px;
-  border: none;
-  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.4);
-  transition: all 200ms ease-in;
+  border-radius: 14px;
+  padding: 0;
+  border: 1px solid rgba(161, 228, 241, 0.35);
+  box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    background-color 200ms ease;
+  cursor: default;
 }
 
 .project-topbar button:hover {
   color: var(--color-5);
-  background-color: var(--color-3);
+  background-color: rgba(17, 34, 64, 0.75);
+  border-color: rgba(247, 37, 133, 0.55);
+  transform: translateY(-2px);
 }
 
 .project-topbar svg {
   fill: currentColor;
-  height: 35px;
-  width: 35px;
+  height: 32px;
+  width: 32px;
 }
 
 .projects-swiper {
@@ -49,7 +62,8 @@
 }
 
 .project-slide:hover {
-  scale: 1.02;
+  transform: translateY(-4px);
+  border-color: rgba(161, 228, 241, 0.3);
 }
 
 .project-card {
@@ -58,8 +72,7 @@
   justify-content: space-between;
   gap: 15px;
   background-color: rgba(17, 34, 64, 0.95);
-  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(5px);
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
   color: var(--color-3);
   height: 100%;
   border-radius: 10px;
@@ -69,12 +82,24 @@
 }
 
 .project-card:hover {
-  background-color: rgba(17, 34, 64, 0.6);
-  backdrop-filter: none;
+  background-color: rgba(17, 34, 64, 0.82);
 }
 
 .project-card:hover h2 {
   color: var(--color-5);
+}
+
+.project-card:focus-visible {
+  outline: 2px solid var(--color-5);
+  outline-offset: 3px;
+}
+
+.project-card h2 {
+  line-height: 1.1;
+}
+
+.project-card p {
+  line-height: 1.5;
 }
 
 .project-card .image img {
@@ -92,4 +117,20 @@
   padding: 5px;
   border: 1px solid var(--color-3);
   border-radius: 5px;
+}
+
+@media (max-width: 900px) {
+  .project-container {
+    width: calc(100% - 16px);
+  }
+
+  .project-topbar button {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+
+  .project-slide {
+    min-height: 260px;
+  }
 }

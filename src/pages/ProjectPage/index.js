@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Link, NavLink, useParams } from "react-router-dom";
+import { NavLink, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -12,15 +12,37 @@ import "swiper/css";
 
 function ProjectPage() {
   const { name } = useParams();
+  const navigate = useNavigate();
   const [currProject, setCurrProject] = useState();
   const [markdown, setMarkdown] = useState();
   const [headings, setHeadings] = useState([]);
   const [activeHeading, setActiveHeading] = useState("");
   const headingElementsRef = useRef({});
 
+  const createHeadingRenderer =
+    (Tag) =>
+    ({ node, ...props }) => {
+      const id = props.children
+        .toString()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+
+      return (
+        <Tag
+          id={id}
+          ref={(element) => (headingElementsRef.current[id] = element)}
+          {...props}
+        >
+          {props.children}
+        </Tag>
+      );
+    };
+
   useEffect(() => {
     const project = projects.find((p) => p.name === name);
     setCurrProject(project);
+    setActiveHeading("");
 
     if (project?.markdown) {
       import(`../../assets/markdown/${project.markdown}`)
@@ -42,51 +64,55 @@ function ProjectPage() {
             extractedHeadings.push({ level, title, id });
           }
           setHeadings(extractedHeadings);
+          if (extractedHeadings.length > 0) {
+            setActiveHeading(extractedHeadings[0].id);
+          }
         })
         .catch((err) => console.error("Error loading markdown:", err));
     } else {
       setMarkdown();
-      setHeadings();
+      setHeadings([]);
     }
   }, [name]);
 
   useEffect(() => {
-    if (!headings || headings.length === 0) return;
+    if (!headings || headings.length === 0) return undefined;
 
-    const observerOptions = {
-      root: null,
-      rootMargin: "0px",
-      threshold: 1,
-    };
+    const root = document.getElementById("root");
+    if (!root) return undefined;
 
-    const observerCallback = (entries) => {
-      entries.forEach((entry) => {
-        console.log(entry);
-        if (entry.isIntersecting) {
-          setActiveHeading(entry.target.id);
-        }
-      });
-    };
+    const updateActiveHeading = () => {
+      const rootRect = root.getBoundingClientRect();
+      const scrollTop = root.scrollTop;
+      const offset = 140;
+      let currentHeadingId = headings[0]?.id || "";
 
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions,
-    );
-
-    // Wait for DOM to be ready
-    const timeoutId = setTimeout(() => {
-      // Observe all heading elements using refs
       headings.forEach((heading) => {
         const element = headingElementsRef.current[heading.id];
-        if (element) {
-          observer.observe(element);
+        if (!element) return;
+
+        const elementTop =
+          element.getBoundingClientRect().top - rootRect.top + scrollTop;
+
+        if (elementTop <= scrollTop + offset) {
+          currentHeadingId = heading.id;
         }
       });
-    }, 100);
+
+      if (currentHeadingId) {
+        setActiveHeading(currentHeadingId);
+      }
+    };
+
+    const handleScroll = () => {
+      updateActiveHeading();
+    };
+
+    root.addEventListener("scroll", handleScroll, { passive: true });
+    updateActiveHeading();
 
     return () => {
-      clearTimeout(timeoutId);
-      observer.disconnect();
+      root.removeEventListener("scroll", handleScroll);
     };
   }, [headings]);
 
@@ -96,10 +122,6 @@ function ProjectPage() {
       element.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
-
-  useEffect(() => {
-    console.log(activeHeading);
-  }, [activeHeading]);
 
   return (
     <motion.div
@@ -111,6 +133,13 @@ function ProjectPage() {
     >
       <div className="project-page-container">
         <div className="project-list">
+          <button
+            type="button"
+            className="project-back-button"
+            onClick={() => navigate(-1)}
+          >
+            Back
+          </button>
           <h3>Projects</h3>
           {projects.map((project) => {
             return (
@@ -147,7 +176,12 @@ function ProjectPage() {
                 >
                   {currProject.videoLink && (
                     <SwiperSlide className="video-slide">
-                      <iframe src={currProject.videoLink}></iframe>
+                      <iframe
+                        src={currProject.videoLink}
+                        title={`${currProject.name} video`}
+                        loading="lazy"
+                        allowFullScreen
+                      ></iframe>
                     </SwiperSlide>
                   )}
                   {currProject.screenshots &&
@@ -161,7 +195,9 @@ function ProjectPage() {
                             src={require(
                               `../../assets/screenshots/${screenshot}`,
                             )}
-                            alt=""
+                            alt={`${currProject.name} screenshot ${index + 1}`}
+                            loading="lazy"
+                            decoding="async"
                           />
                         </SwiperSlide>
                       );
@@ -173,90 +209,12 @@ function ProjectPage() {
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
-                h1: ({ node, ...props }) => {
-                  const id = props.children
-                    .toString()
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, "-")
-                    .replace(/^-|-$/g, "");
-                  return (
-                    <h1
-                      id={id}
-                      ref={(el) => (headingElementsRef.current[id] = el)}
-                      {...props}
-                    />
-                  );
-                },
-                h2: ({ node, ...props }) => {
-                  const id = props.children
-                    .toString()
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, "-")
-                    .replace(/^-|-$/g, "");
-                  return (
-                    <h2
-                      id={id}
-                      ref={(el) => (headingElementsRef.current[id] = el)}
-                      {...props}
-                    />
-                  );
-                },
-                h3: ({ node, ...props }) => {
-                  const id = props.children
-                    .toString()
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, "-")
-                    .replace(/^-|-$/g, "");
-                  return (
-                    <h3
-                      id={id}
-                      ref={(el) => (headingElementsRef.current[id] = el)}
-                      {...props}
-                    />
-                  );
-                },
-                h4: ({ node, ...props }) => {
-                  const id = props.children
-                    .toString()
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, "-")
-                    .replace(/^-|-$/g, "");
-                  return (
-                    <h4
-                      id={id}
-                      ref={(el) => (headingElementsRef.current[id] = el)}
-                      {...props}
-                    />
-                  );
-                },
-                h5: ({ node, ...props }) => {
-                  const id = props.children
-                    .toString()
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, "-")
-                    .replace(/^-|-$/g, "");
-                  return (
-                    <h5
-                      id={id}
-                      ref={(el) => (headingElementsRef.current[id] = el)}
-                      {...props}
-                    />
-                  );
-                },
-                h6: ({ node, ...props }) => {
-                  const id = props.children
-                    .toString()
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, "-")
-                    .replace(/^-|-$/g, "");
-                  return (
-                    <h6
-                      id={id}
-                      ref={(el) => (headingElementsRef.current[id] = el)}
-                      {...props}
-                    />
-                  );
-                },
+                h1: createHeadingRenderer("h1"),
+                h2: createHeadingRenderer("h2"),
+                h3: createHeadingRenderer("h3"),
+                h4: createHeadingRenderer("h4"),
+                h5: createHeadingRenderer("h5"),
+                h6: createHeadingRenderer("h6"),
               }}
             >
               {markdown}

@@ -1,5 +1,6 @@
 import React from "react";
 
+import useMediaQuery from "../../hooks/useMediaQuery";
 import "./styles.css";
 
 import pythonSVG from "./assets/python.svg";
@@ -20,208 +21,76 @@ import htmlSVG from "./assets/html.svg";
 import cssSVG from "./assets/css.svg";
 import typescriptSVG from "./assets/typescript.svg";
 
+const SKILLS = {
+  python: { icon: pythonSVG, label: "Python" },
+  javascript: { icon: javascriptSVG, label: "JavaScript" },
+  cpp: { icon: cppSVG, label: "C++" },
+  java: { icon: javaSVG, label: "Java" },
+  dart: { icon: dartSVG, label: "Dart" },
+  typescript: { icon: typescriptSVG, label: "TypeScript" },
+  redux: { icon: reduxSVG, label: "Redux" },
+  flask: { icon: flaskSVG, label: "Flask" },
+  nodejs: { icon: nodejsSVG, label: "Node.js" },
+  postgresql: { icon: postgresqlSVG, label: "PostgreSQL" },
+  react: { icon: reactSVG, label: "React" },
+  amazon: { icon: amazonSVG, label: "AWS" },
+  azure: { icon: azureSVG, label: "Azure" },
+  github: { icon: githubSVG, label: "GitHub" },
+  html: { icon: htmlSVG, label: "HTML" },
+  css: { icon: cssSVG, label: "CSS" },
+  django: { icon: djangoSVG, label: "Django" },
+};
+
+// Honeycomb rows per breakpoint (same layouts as before, just as data).
+const LAYOUTS = {
+  mobile: [
+    ["python", "javascript", "cpp"],
+    ["java", "dart"],
+    ["typescript", "redux", "flask"],
+    ["nodejs", "postgresql"],
+    ["react", "amazon", "azure"],
+    ["github", "html"],
+  ],
+  tablet: [
+    ["python", "javascript", "cpp", "java"],
+    ["dart", "typescript", "redux"],
+    ["flask", "nodejs", "postgresql", "react"],
+    ["amazon", "azure", "github"],
+  ],
+  desktop: [
+    ["python", "javascript", "cpp", "java", "dart", "typescript"],
+    ["redux", "flask", "nodejs", "postgresql", "react"],
+    ["amazon", "azure", "github", "html", "css", "django"],
+  ],
+};
+
 function SkillsSection() {
-  if (window.innerWidth < 500) {
-    return (
-      <section className="skills">
-        <div className="container">
-          <h1 className="HTMLTags">{"<skills>"}</h1>
-          <div className="honeycomb-grid">
-            <div className="honeycomb-row">
-              <div className="hexagon">
-                <img src={pythonSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={javascriptSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={cppSVG} alt="" />
-              </div>
-            </div>
-            <div className="honeycomb-row">
-              <div className="hexagon">
-                <img src={javaSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={dartSVG} alt="" />
-              </div>
-            </div>
-            <div className="honeycomb-row">
-              <div className="hexagon">
-                <img src={typescriptSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={reduxSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={flaskSVG} alt="" />
-              </div>
-            </div>
-            <div className="honeycomb-row">
-              <div className="hexagon">
-                <img src={nodejsSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={postgresqlSVG} alt="" />
-              </div>
-            </div>
-            <div className="honeycomb-row">
-              <div className="hexagon">
-                <img src={reactSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={amazonSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={azureSVG} alt="" />
-              </div>
-            </div>
-            <div className="honeycomb-row">
-              <div className="hexagon">
-                <img src={githubSVG} alt="" />
-              </div>
-
-              <div className="hexagon">
-                <img src={htmlSVG} alt="" />
-              </div>
-            </div>
-          </div>
-          <h1 className="HTMLTags" style={{ marginLeft: "auto" }}>
-            {"</skills>"}
-          </h1>
-        </div>
-      </section>
-    );
-  }
-
-  if (window.innerWidth < 1000) {
-    return (
-      <section className="skills">
-        <div className="container">
-          <h1 className="HTMLTags">{"<skills>"}</h1>
-          <div className="honeycomb-grid">
-            <div className="honeycomb-row">
-              <div className="hexagon">
-                <img src={pythonSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={javascriptSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={cppSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={javaSVG} alt="" />
-              </div>
-            </div>
-            <div className="honeycomb-row">
-              <div className="hexagon">
-                <img src={dartSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={typescriptSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={reduxSVG} alt="" />
-              </div>
-            </div>
-            <div className="honeycomb-row">
-              <div className="hexagon">
-                <img src={flaskSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={nodejsSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={postgresqlSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={reactSVG} alt="" />
-              </div>
-            </div>
-            <div className="honeycomb-row">
-              <div className="hexagon">
-                <img src={amazonSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={azureSVG} alt="" />
-              </div>
-              <div className="hexagon">
-                <img src={githubSVG} alt="" />
-              </div>
-            </div>
-          </div>
-          <h1 className="HTMLTags" style={{ marginLeft: "auto" }}>
-            {"</skills>"}
-          </h1>
-        </div>
-      </section>
-    );
-  }
+  const isMobile = useMediaQuery("(max-width: 499px)");
+  const isTablet = useMediaQuery("(max-width: 999px)");
+  const rows = isMobile
+    ? LAYOUTS.mobile
+    : isTablet
+      ? LAYOUTS.tablet
+      : LAYOUTS.desktop;
 
   return (
     <section className="skills">
       <div className="container">
         <h1 className="HTMLTags">{"<skills>"}</h1>
         <div className="honeycomb-grid">
-          <div className="honeycomb-row">
-            <div className="hexagon">
-              <img src={pythonSVG} alt="" />
+          {rows.map((row, i) => (
+            <div className="honeycomb-row" key={i}>
+              {row.map((key) => (
+                <div className="hexagon" key={key} title={SKILLS[key].label}>
+                  <img
+                    src={SKILLS[key].icon}
+                    alt={SKILLS[key].label}
+                    loading="lazy"
+                  />
+                </div>
+              ))}
             </div>
-            <div className="hexagon">
-              <img src={javascriptSVG} alt="" />
-            </div>
-            <div className="hexagon">
-              <img src={cppSVG} alt="" />
-            </div>
-            <div className="hexagon">
-              <img src={javaSVG} alt="" />
-            </div>
-            <div className="hexagon">
-              <img src={dartSVG} alt="" />
-            </div>
-            <div className="hexagon">
-              <img src={typescriptSVG} alt="" />
-            </div>
-          </div>
-          <div className="honeycomb-row">
-            <div className="hexagon">
-              <img src={reduxSVG} alt="" />
-            </div>
-            <div className="hexagon">
-              <img src={flaskSVG} alt="" />
-            </div>
-            <div className="hexagon">
-              <img src={nodejsSVG} alt="" />
-            </div>
-            <div className="hexagon">
-              <img src={postgresqlSVG} alt="" />
-            </div>
-            <div className="hexagon">
-              <img src={reactSVG} alt="" />
-            </div>
-          </div>
-          <div className="honeycomb-row">
-            <div className="hexagon">
-              <img src={amazonSVG} alt="" />
-            </div>
-            <div className="hexagon">
-              <img src={azureSVG} alt="" />
-            </div>
-            <div className="hexagon">
-              <img src={githubSVG} alt="" />
-            </div>
-
-            <div className="hexagon">
-              <img src={htmlSVG} alt="" />
-            </div>
-            <div className="hexagon">
-              <img src={cssSVG} alt="" />
-            </div>
-            <div className="hexagon">
-              <img src={djangoSVG} alt="" />
-            </div>
-          </div>
+          ))}
         </div>
         <h1 className="HTMLTags" style={{ marginLeft: "auto" }}>
           {"</skills>"}

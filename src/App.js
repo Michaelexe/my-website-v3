@@ -1,78 +1,53 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { BrowserRouter } from "react-router-dom";
-import NET from "vanta/dist/vanta.net.min";
 import Navbar from "./components/Navbar";
 import AnimatedRoutes from "./components/AnimatedRoutes.js";
+import GuitarBackground from "./components/GuitarBackground";
 
 function App() {
-  const [vantaEffect, setVantaEffect] = useState(0);
   const navbarRef = useRef();
 
   useEffect(() => {
-    if (!vantaEffect) {
-      setVantaEffect(
-        NET({
-          el: document.body,
-          mouseControls: true,
-          touchControls: true,
-          gyroControls: false,
-          minHeight: 200.0,
-          minWidth: 200.0,
-          scale: 1.0,
-          scaleMobile: 1,
-          color: 0x3e79cc,
-          backgroundColor: 0x011627,
-          points: 12.0,
-          maxDistance: 18.0,
-          spacing: 16.0,
-        })
-      );
-    }
-    return () => {
-      if (vantaEffect) vantaEffect.destroy();
-    };
-  }, [vantaEffect]);
+    const root = document.querySelector("#root");
+    if (!root) return undefined;
 
-  useEffect(() => {
-    let root = document.querySelector("#root");
-    let blurWrapper = document.querySelector("#blur-wrapper");
-    root.addEventListener("scroll", () => {
-      let scrollTop = root.scrollTop;
-      if (navbarRef.current) {
-        if (scrollTop > 200) {
-          navbarRef.current.style.backgroundColor = "rgba(1, 22, 39, 0.95)";
-          blurWrapper.style.backgroundColor = "rgba(1, 22, 39, 0.6)";
-          blurWrapper.style.backdropFilter = "blur(5px)";
-        } else {
-          navbarRef.current.style.backgroundColor = "";
-          blurWrapper.style.backdropFilter = "";
-          blurWrapper.style.backgroundColor = "";
-        }
+    let scrolled = null;
+    let navHidden = false;
+    let lastTop = root.scrollTop;
+    const handleScroll = () => {
+      const top = root.scrollTop;
+
+      const next = top > 200;
+      // only touch the DOM when the state actually flips
+      if (next !== scrolled) {
+        scrolled = next;
+        document.body.classList.toggle("scrolled", next);
       }
-    });
+
+      // hide the navbar when scrolling down, show it when scrolling up.
+      // small threshold so tiny trackpad jitters don't make it flicker
+      const delta = top - lastTop;
+      if (Math.abs(delta) < 6 && top > 80) return;
+      const hide = top > 80 && delta > 0;
+      if (hide !== navHidden) {
+        navHidden = hide;
+        document.body.classList.toggle("nav-hidden", hide);
+      }
+      lastTop = top;
+    };
+
+    root.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
     return () => {
-      let root = document.querySelector("#root");
-      let blurWrapper = document.querySelector("#blur-wrapper");
-      root.removeEventListener("scroll", () => {
-        let scrollTop = root.scrollTop;
-        if (navbarRef.current) {
-          if (scrollTop > 200) {
-            navbarRef.current.style.backgroundColor = "rgba(1, 22, 39, 0.95)";
-            blurWrapper.style.backgroundColor = "rgba(1, 22, 39, 0.6)";
-            blurWrapper.style.backdropFilter = "blur(5px)";
-          } else {
-            navbarRef.current.style.backgroundColor = "";
-            blurWrapper.style.backdropFilter = "";
-            blurWrapper.style.backgroundColor = "";
-          }
-        }
-      });
+      root.removeEventListener("scroll", handleScroll);
+      document.body.classList.remove("scrolled", "nav-hidden");
     };
   }, []);
 
   return (
     <BrowserRouter>
+      <GuitarBackground />
       <Navbar navbarRef={navbarRef} />
       <div id="blur-wrapper">
         <AnimatedRoutes />

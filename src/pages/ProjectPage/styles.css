@@ -29,6 +29,25 @@
   height: fit-content;
 }
 
+.project-back-button {
+  align-self: flex-start;
+  margin-bottom: 12px;
+  border: 1px solid var(--color-3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-3);
+  padding: 8px 14px;
+  cursor: pointer;
+  font: inherit;
+  transition: all 0.2s ease;
+}
+
+.project-back-button:hover {
+  color: var(--color-5);
+  border-color: var(--color-5);
+  transform: translateX(-2px);
+}
+
 .project-list a {
   color: var(--color-3);
   text-decoration: none;
