@@ -11,6 +11,7 @@
   --color-3: #a1e4f1;
   --color-4: #b4e9f4;
   --color-5: #f72585;
+  --section-gap-mobile: 128px;
 }
 
 body {
@@ -107,6 +108,31 @@ hr {
   border: none;
   border-top: 2px solid var(--color-3);
   background-color: transparent;
+}
+
+/* Even spacing between home-page sections on mobile. Each section set its
+   own (Skills 200px, Guitar 100px, Contact 40px, Projects a full-screen
+   min-height, Work none), so gaps ranged from 18px to 217px. The
+   #blur-wrapper prefix outranks the per-section rules. */
+@media (max-width: 800px) {
+  #blur-wrapper #secondPage,
+  #blur-wrapper #thirdPage,
+  #blur-wrapper .skills,
+  #blur-wrapper #guitar,
+  #blur-wrapper #contact {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: var(--section-gap-mobile);
+    min-height: 0;
+  }
+
+  #blur-wrapper #introContainer {
+    margin-bottom: 0;
+  }
+
+  #blur-wrapper #contact {
+    padding-bottom: var(--section-gap-mobile);
+  }
 }
 
 @media (max-width: 720px) {
