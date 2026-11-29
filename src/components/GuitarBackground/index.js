@@ -23,7 +23,6 @@ import "./styles.css";
 
 const N = 64; // simulation points per string
 const C2 = 0.5; // wave speed^2 (must be <= 1 for stability)
-const DAMP = 0.9982;
 const MAX_DPR = 1.5;
 const FRAME_INTERVAL = 1000 / 60;
 const TILT = -0.07; // radians
@@ -32,15 +31,32 @@ const RIPPLE_SPEED = 420; // px/s
 const RIPPLE_LIFE = 2.6; // s
 const MONO = 'ui-monospace, "SFMono-Regular", Consolas, "Courier New", monospace';
 
-// top -> bottom in tab order (high e first)
+// top -> bottom in tab order (high e first).
+// Sim steps per frame scale with each string's real pitch, so they keep true
+// frequency ratios (high e vibrates 4x faster than low E). Fretting shortens
+// the vibrating length, which raises the visual frequency the same way.
 const STRINGS = [
-  { gauge: 1.0, steps: 22 },
-  { gauge: 1.2, steps: 19 },
-  { gauge: 1.5, steps: 16 },
-  { gauge: 1.8, steps: 13 },
-  { gauge: 2.1, steps: 11 },
-  { gauge: 2.5, steps: 9 },
-];
+  { gauge: 1.0, freq: 329.63 },
+  { gauge: 1.2, freq: 246.94 },
+  { gauge: 1.5, freq: 196.0 },
+  { gauge: 1.8, freq: 146.83 },
+  { gauge: 2.1, freq: 110.0 },
+  { gauge: 2.5, freq: 82.41 },
+].map((s) => {
+  const steps = Math.round(18 * (s.freq / 82.41));
+  // Visible sustain: bass strings ring longer than treble ones. Convert a
+  // half-life in seconds into a per-sim-step damping factor (at 60fps).
+  const halfLife = 0.85 * Math.sqrt(82.41 / s.freq);
+  return {
+    ...s,
+    steps,
+    damp: Math.pow(0.5, 1 / (halfLife * 60 * steps)),
+    dampMuted: Math.pow(0.5, 1 / (0.04 * 60 * steps)), // fretting-hand mute
+  };
+});
+// Real strings only swing a millimetre or two: plucks displace the drawn
+// string by a fraction of the strum force (which still drives glow and audio).
+const VISUAL_AMP = 0.22;
 
 const OPEN = [
   ["E4", 329.63],
@@ -51,22 +67,26 @@ const OPEN = [
   ["E2", 82.41],
 ];
 
-// Real voicings, high e -> low E. null = muted string.
+// Real voicings, high e -> low E. frets: fret held (0 = open, null = muted).
 const PROGRESSION = [
   {
     name: "Am", // x02210
+    frets: [0, 1, 2, 2, 0, null],
     notes: [["E4", 329.63], ["C4", 261.63], ["A3", 220.0], ["E3", 164.81], ["A2", 110.0], null],
   },
   {
     name: "F", // 133211
+    frets: [1, 1, 2, 3, 3, 1],
     notes: [["F4", 349.23], ["C4", 261.63], ["A3", 220.0], ["F3", 174.61], ["C3", 130.81], ["F2", 87.31]],
   },
   {
     name: "C", // x32010
+    frets: [0, 1, 0, 2, 3, null],
     notes: [["E4", 329.63], ["C4", 261.63], ["G3", 196.0], ["E3", 164.81], ["C3", 130.81], null],
   },
   {
     name: "G", // 320003
+    frets: [3, 0, 0, 0, 2, 3],
     notes: [["G4", 392.0], ["B3", 246.94], ["G3", 196.0], ["D3", 146.83], ["B2", 123.47], ["G2", 98.0]],
   },
 ];
@@ -154,12 +174,17 @@ function GuitarBackground() {
     let chordIndex = -1;
     let strumDown = true;
     let pointer = null; // last pointer in neck-local coords
+    let lastPointerTime = 0;
 
     const strings = STRINGS.map((s) => ({
       ...s,
       y: new Float32Array(N),
       prev: new Float32Array(N),
       next: new Float32Array(N),
+      lo: new Float32Array(N), // per-frame motion-blur envelope
+      hi: new Float32Array(N),
+      stop: 0, // sim index the string is held at (0 = open)
+      muted: false,
       energy: 0,
     }));
     const pluckQueue = []; // { at, k, u, amp, sound }
@@ -169,7 +194,25 @@ function GuitarBackground() {
 
     const currentChord = () =>
       chordIndex < 0 ? null : PROGRESSION[chordIndex % PROGRESSION.length];
-    const noteFor = (k) => currentChord()?.notes[k] ?? OPEN[k];
+    const noteFor = (k) => {
+      const chord = currentChord();
+      return chord ? chord.notes[k] : OPEN[k];
+    };
+    const uToIndex = (u) => Math.round(((u + L / 2) / L) * (N - 1));
+
+    // Hold each string at its fret for the current chord: only the part from
+    // the fret to the body vibrates, and muted strings are damped.
+    const applyChord = (chord) => {
+      strings.forEach((s, k) => {
+        const fret = chord ? chord.frets[k] : 0;
+        s.muted = fret === null;
+        s.stop = fret ? Math.max(0, Math.min(N - 8, uToIndex(frets[fret]))) : 0;
+        for (let i = 0; i <= s.stop; i++) {
+          s.y[i] = 0;
+          s.prev[i] = 0;
+        }
+      });
+    };
 
     const stringV = (k) => (k - (STRINGS.length - 1) / 2) * spacing;
     const toLocal = (x, y) => {
@@ -215,6 +258,8 @@ function GuitarBackground() {
         frets.push(nut + scale * (1 - Math.pow(2, -n / 12)));
       }
 
+      applyChord(currentChord());
+
       const count = Math.round(Math.max(10, Math.min(28, (W * H) / 60000)));
       tokens = Array.from({ length: count }, () => makeToken());
     };
@@ -236,24 +281,27 @@ function GuitarBackground() {
       );
     };
 
-    const pluck = (k, u, amp, sound = true) => {
+    // delay (seconds) lets the audio keep sub-frame timing between strings
+    const pluck = (k, u, amp, delay = 0) => {
       const s = strings[k];
-      const pos = Math.max(
-        3,
-        Math.min(N - 4, Math.round(((u + L / 2) / L) * (N - 1))),
-      );
-      for (let i = 1; i < N - 1; i++) {
-        const tri = i < pos ? i / pos : (N - 1 - i) / (N - 1 - pos);
-        s.y[i] += amp * tri;
-        s.prev[i] += amp * tri;
+      const start = s.stop;
+      const end = N - 1;
+      const pos = Math.max(start + 3, Math.min(end - 3, uToIndex(u)));
+      const a = (s.muted ? amp * 0.35 : amp) * VISUAL_AMP;
+      for (let i = start + 1; i < end; i++) {
+        const tri = i < pos ? (i - start) / (pos - start) : (end - i) / (end - pos);
+        s.y[i] += a * tri;
+        s.prev[i] += a * tri;
       }
-      if (sound && soundOnRef.current && audioRef.current) {
+      const note = noteFor(k);
+      if (note && !s.muted && soundOnRef.current && audioRef.current) {
         const p = toScreen(u, stringV(k));
         audioRef.current.pluck(
           k,
-          noteFor(k)[1],
+          note[1],
           Math.min(1, Math.abs(amp) / 12) * 0.8,
           (p.x / W) * 1.4 - 0.7,
+          delay,
         );
       }
     };
@@ -266,17 +314,14 @@ function GuitarBackground() {
     const nextChord = (now, strum) => {
       chordIndex++;
       const chord = currentChord();
+      applyChord(chord);
       const u = L * 0.22 + rand(-40, 40);
       const label = toScreen(u, stringV(0) - spacing * 1.5);
       spawnFloater(label.x, label.y, chord.name, PINK, 18);
       if (!strum) return;
 
-      const ringing = chord.notes
-        .map((note, k) => (note ? k : -1))
-        .filter((k) => k >= 0);
-      const order = strumDown
-        ? ringing.sort((a, b) => b - a) // low -> high
-        : ringing.sort((a, b) => a - b);
+      // a real strum sweeps all six strings; muted ones just thud
+      const order = strumDown ? [5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5];
       const dir = strumDown ? 1 : -1;
       order.forEach((k, i) => {
         pluckQueue.push({ at: now + i * 32, k, u, amp: dir * rand(5, 8) });
@@ -290,12 +335,19 @@ function GuitarBackground() {
     const stepStrings = () => {
       for (const s of strings) {
         let { y, prev, next } = s;
+        const { lo, hi } = s;
+        const damp = s.muted ? s.dampMuted : s.damp;
+        lo.set(y);
+        hi.set(y);
         for (let step = 0; step < s.steps; step++) {
-          for (let i = 1; i < N - 1; i++) {
-            next[i] =
+          for (let i = s.stop + 1; i < N - 1; i++) {
+            const v =
               y[i] +
-              (y[i] - prev[i]) * DAMP +
+              (y[i] - prev[i]) * damp +
               C2 * (y[i - 1] - 2 * y[i] + y[i + 1]);
+            next[i] = v;
+            if (v < lo[i]) lo[i] = v;
+            else if (v > hi[i]) hi[i] = v;
           }
           const t = prev;
           prev = y;
@@ -307,10 +359,11 @@ function GuitarBackground() {
         s.next = next;
         let e = 0;
         for (let i = 0; i < N; i++) {
-          const a = Math.abs(y[i]);
+          const a = Math.max(Math.abs(lo[i]), Math.abs(hi[i]));
           if (a > e) e = a;
         }
-        s.energy = e;
+        // normalised to strum force so the glow is as bright as before
+        s.energy = e / VISUAL_AMP;
       }
     };
 
@@ -472,6 +525,14 @@ function GuitarBackground() {
           ctx.strokeStyle = rgba(color, 0.18 * glow);
           ctx.lineWidth = s.gauge + 6;
           ctx.stroke();
+          // motion blur: the band the string swept through this frame
+          ctx.beginPath();
+          ctx.moveTo(-L / 2, v0 + s.hi[0]);
+          for (let i = 1; i < N; i++) ctx.lineTo(-L / 2 + i * du, v0 + s.hi[i]);
+          for (let i = N - 1; i >= 0; i--) ctx.lineTo(-L / 2 + i * du, v0 + s.lo[i]);
+          ctx.closePath();
+          ctx.fillStyle = rgba(color, 0.22 * glow);
+          ctx.fill();
         }
         trace();
         ctx.strokeStyle = rgba(glow > 0.04 ? color : BLUE, 0.38 + 0.55 * glow);
@@ -505,27 +566,38 @@ function GuitarBackground() {
       const now = performance.now();
       if (pointer && Math.abs(p.u) < L / 2) {
         const dv = p.v - pointer.v;
+        // time between this event and the last, so a fast swipe across several
+        // strings is heard as a quick strum in crossing order, not a block chord
+        const span = Math.min(0.05, (now - lastPointerTime) / 1000);
+        const hits = [];
         strings.forEach((s, k) => {
           const v0 = stringV(k);
           if ((pointer.v - v0) * (p.v - v0) < 0) {
-            const amp =
-              Math.sign(dv) * Math.min(14, Math.max(4, Math.abs(dv) * 0.5));
-            pluck(k, p.u, amp);
-            lastPointerMove = now;
-            const hit = toScreen(p.u, v0);
-            addRipple(hit.x, hit.y, Math.min(1, Math.abs(amp) / 10));
-            if (Math.random() < 0.7) {
-              spawnFloater(
-                e.clientX + rand(-10, 10),
-                e.clientY - 18,
-                Math.random() < 0.25 ? pick(["♪", "♫"]) : noteFor(k)[0],
-                k % 2 ? CYAN : PINK,
-              );
-            }
+            const t = (v0 - pointer.v) / dv; // 0..1 along the movement
+            hits.push({ k, t, u: pointer.u + t * (p.u - pointer.u) });
           }
         });
+        hits.sort((a, b) => a.t - b.t);
+        const amp = Math.sign(dv) * Math.min(14, Math.max(4, Math.abs(dv) * 0.5));
+        for (const h of hits) {
+          const s = strings[h.k];
+          // the first string crossed sounds now, later ones a few ms after
+          pluck(h.k, h.u, amp, (h.t - hits[0].t) * span);
+          lastPointerMove = now;
+          const hit = toScreen(h.u, stringV(h.k));
+          addRipple(hit.x, hit.y, Math.min(1, Math.abs(amp) / 10) * (s.muted ? 0.4 : 1));
+          if (!s.muted && Math.random() < 0.7) {
+            spawnFloater(
+              hit.x + rand(-10, 10),
+              hit.y - 18,
+              Math.random() < 0.25 ? pick(["♪", "♫"]) : noteFor(h.k)[0],
+              h.k % 2 ? CYAN : PINK,
+            );
+          }
+        }
       }
       pointer = p;
+      lastPointerTime = now;
     };
     const onPointerLeave = () => {
       pointer = null;

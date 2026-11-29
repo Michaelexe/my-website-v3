@@ -27,7 +27,15 @@ export function createGuitarAudio() {
     const len = Math.floor(sr * 2.6);
     const buffer = ctx.createBuffer(1, len, sr);
     const out = buffer.getChannelData(0);
-    const period = Math.max(2, Math.round(sr / freq));
+
+    // Exact tuning: the loop delay must equal sr / freq samples. The two-tap
+    // averaging filter adds 0.5 samples, the integer delay line adds `period`,
+    // and a first-order all-pass supplies the remaining fraction (kept in
+    // [0.1, 1.1) where the all-pass is well behaved).
+    const loop = sr / freq;
+    const period = Math.max(2, Math.floor(loop - 0.5 - 0.1));
+    const frac = loop - 0.5 - period;
+    const apC = (1 - frac) / (1 + frac);
 
     // excitation: low-passed noise burst (softer pick attack), no DC
     const ring = new Float32Array(period);
@@ -43,13 +51,22 @@ export function createGuitarAudio() {
 
     let idx = 0;
     let peak = 0;
+    let prevX = 0;
+    let apIn = 0;
+    let apOut = 0;
     for (let n = 0; n < len; n++) {
-      const a = ring[idx];
-      const next = idx + 1 === period ? 0 : idx + 1;
-      ring[idx] = (a + ring[next]) * 0.5 * 0.9966;
-      out[n] = a;
-      if (Math.abs(a) > peak) peak = Math.abs(a);
-      idx = next;
+      const x = ring[idx];
+      out[n] = x;
+      if (Math.abs(x) > peak) peak = Math.abs(x);
+      // averaging low-pass (string loss) with decay
+      const avg = (x + prevX) * 0.5 * 0.9966;
+      prevX = x;
+      // fractional-delay all-pass: y[n] = C*x[n] + x[n-1] - C*y[n-1]
+      const ap = apC * avg + apIn - apC * apOut;
+      apIn = avg;
+      apOut = ap;
+      ring[idx] = ap;
+      idx = idx + 1 === period ? 0 : idx + 1;
     }
 
     const norm = peak > 0 ? 0.8 / peak : 1;
@@ -60,6 +77,7 @@ export function createGuitarAudio() {
     return buffer;
   };
 
+  // delay (s) schedules the note slightly later, e.g. later strings in a strum
   const pluck = (string, freq, velocity = 0.7, pan = 0, delay = 0) => {
     if (ctx.state !== "running") return;
     const now = ctx.currentTime + delay;
