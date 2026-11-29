@@ -52,10 +52,19 @@
   padding: 20px 5px 40px 5px !important;
 }
 
+/* Space between the two rows of cards. Swiper's grid sets this as an inline
+   margin-top on second-row slides, but drops it after a breakpoint change
+   (resize / rotation), so cards ended up touching. Use a CSS gap instead. */
+.projects-swiper .swiper-wrapper {
+  row-gap: 30px;
+}
+
+.projects-swiper .project-slide {
+  margin-top: 0 !important;
+}
+
 .project-slide {
   border-radius: 10px;
-  background-size: cover;
-  background-position: center;
   background-color: var(--color-2);
   height: auto !important;
   transition: all 100ms ease-in !important;
@@ -68,9 +77,8 @@
 
 .project-card {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 15px;
+  align-items: center;
+  gap: 20px;
   background-color: rgba(17, 34, 64, 0.95);
   box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
   color: var(--color-3);
@@ -108,8 +116,34 @@
   border-radius: 5px;
 }
 
+.project-card__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;
+}
+
+/* the project's logo / mark */
+.project-card__logo {
+  flex-shrink: 0;
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 20px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.3));
+  transition: transform 200ms ease;
+}
+
+.project-card:hover .project-card__logo {
+  transform: scale(1.06) rotate(-2deg);
+}
+
 .project-card .stacks {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
@@ -120,6 +154,21 @@
 }
 
 @media (max-width: 900px) {
+  .projects-swiper .swiper-wrapper {
+    row-gap: 18px;
+  }
+
+  .project-card {
+    gap: 14px;
+  }
+
+  .project-card__logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    align-self: flex-start;
+  }
+
   .project-container {
     width: calc(100% - 16px);
   }

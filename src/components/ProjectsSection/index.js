@@ -51,21 +51,26 @@ function ProjectsSection() {
         >
           {projectList.map((project) => {
             return (
-              <SwiperSlide
-                key={project.name}
-                style={{
-                  backgroundImage: `url(${process.env.PUBLIC_URL}/assets/projectIcon/${project.image})`,
-                }}
-                className="project-slide"
-              >
+              <SwiperSlide key={project.name} className="project-slide">
                 <Link className="project-card" to={`/project/${project.name}`}>
-                  <h2>{project.name}</h2>
-                  <p>{project.description}</p>
-                  <div className="stacks">
-                    {project.stack.map((stack) => (
-                      <div key={stack}>{stack}</div>
-                    ))}
+                  <div className="project-card__text">
+                    <h2>{project.name}</h2>
+                    <p>{project.description}</p>
+                    <div className="stacks">
+                      {project.stack.map((stack) => (
+                        <div key={stack}>{stack}</div>
+                      ))}
+                    </div>
                   </div>
+                  {project.image && (
+                    <img
+                      className="project-card__logo"
+                      src={`${process.env.PUBLIC_URL}/assets/projectIcon/${project.image}`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                 </Link>
               </SwiperSlide>
             );
