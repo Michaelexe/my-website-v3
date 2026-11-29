@@ -5,7 +5,7 @@
     "description": "A hyperlocal eCommerce platform that allows local stores to sell their products online to customers around them. Integrated payment services, Elastic Search, maps, and more!",
     "image": "locaro.jpg",
     "markdown": "locaro.md",
-    "screenshots": ["locaro/1.png", "locaro/2.png", "locaro/3.png"],
+    "screenshots": ["locaro/1.webp", "locaro/2.webp", "locaro/3.webp"],
     "videoLink": "https://www.youtube.com/embed/MJAl7PDZScc"
   },
   {
@@ -15,31 +15,31 @@
     "image": "fitchek.png",
     "markdown": "fitchek.md",
     "screenshots": [
-      "fitchek/1.png",
-      "fitchek/2.png",
-      "fitchek/3.png",
-      "fitchek/4.png",
-      "fitchek/5.png",
-      "fitchek/6.png"
+      "fitchek/1.webp",
+      "fitchek/2.webp",
+      "fitchek/3.webp",
+      "fitchek/4.webp",
+      "fitchek/5.webp",
+      "fitchek/6.webp"
     ]
   },
   {
     "name": "SyncSpace (Mobile)",
     "stack": ["Flutter", "Firebase"],
     "description": "A calendar app that allows you to share your whole (or part) schedule among friends, family and coworkers. Making planning with busy schedules a lot more easier!",
-    "image": "sync-space.png",
+    "image": "sync-space.webp",
     "markdown": "sync-space-mobile.md",
     "screenshots": [
-      "sync-space-mobile/1.png",
-      "sync-space-mobile/2.png",
-      "sync-space-mobile/3.png",
-      "sync-space-mobile/4.png",
-      "sync-space-mobile/5.png",
-      "sync-space-mobile/6.png",
-      "sync-space-mobile/7.png",
-      "sync-space-mobile/8.png",
-      "sync-space-mobile/9.png",
-      "sync-space-mobile/10.png"
+      "sync-space-mobile/1.webp",
+      "sync-space-mobile/2.webp",
+      "sync-space-mobile/3.webp",
+      "sync-space-mobile/4.webp",
+      "sync-space-mobile/5.webp",
+      "sync-space-mobile/6.webp",
+      "sync-space-mobile/7.webp",
+      "sync-space-mobile/8.webp",
+      "sync-space-mobile/9.webp",
+      "sync-space-mobile/10.webp"
     ]
   },
   {
