@@ -32,20 +32,6 @@
 .project-back-button {
   align-self: flex-start;
   margin-bottom: 12px;
-  border: 1px solid var(--color-3);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--color-3);
-  padding: 8px 14px;
-  cursor: pointer;
-  font: inherit;
-  transition: all 0.2s ease;
-}
-
-.project-back-button:hover {
-  color: var(--color-5);
-  border-color: var(--color-5);
-  transform: translateX(-2px);
 }
 
 .project-list a {
@@ -226,4 +212,171 @@
   border-left: 2px solid var(--color-5);
   padding-left: 8px;
   margin-left: -10px;
+}
+
+/* ---- article content that could overflow narrow screens ---- */
+.project-description img {
+  max-width: 100%;
+}
+
+.project-description pre,
+.project-description table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.project-header .stacks,
+.project-links {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---- collapsible table of contents (tablets and phones) ---- */
+.toc-collapsible {
+  border: 1px solid rgba(161, 228, 241, 0.3);
+  border-radius: 10px;
+  background-color: rgba(17, 34, 64, 0.6);
+  color: var(--color-3);
+}
+
+.toc-collapsible summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toc-collapsible summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-collapsible summary::after {
+  content: "▾";
+  color: var(--color-5);
+  transition: transform 200ms ease;
+}
+
+.toc-collapsible[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.toc-collapsible .toc-list {
+  padding: 0 16px 14px 26px;
+  margin: 0;
+}
+
+/* it sits inside the article, so undo the article's list styling */
+.toc-collapsible .toc-list li {
+  display: block;
+  margin-bottom: 0;
+}
+
+.toc-collapsible .toc-list li::before {
+  content: none;
+}
+
+/* ---- tablets: project list sidebar + article ---- */
+@media (max-width: 1199px) {
+  .project-page-container {
+    grid-template-columns: 210px 1fr;
+    gap: 32px;
+  }
+}
+
+/* ---- phones: single column, project list as a row of chips ---- */
+@media (max-width: 899px) {
+  .projects-page {
+    padding: 70px 0 48px;
+  }
+
+  .project-page-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 16px;
+  }
+
+  .project-list {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 0;
+    margin: 0 -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .project-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-list h3 {
+    display: none;
+  }
+
+  .project-back-button {
+    flex-shrink: 0;
+    margin-bottom: 0;
+    align-self: center;
+  }
+
+  .project-list a {
+    flex-shrink: 0;
+    width: auto;
+    font-size: 14px;
+    padding: 6px 12px;
+    border: 1px solid rgba(161, 228, 241, 0.3);
+    border-radius: 999px;
+  }
+
+  .project-list a:hover {
+    font-size: 14px;
+  }
+
+  .project-list .active {
+    font-size: 14px;
+    border-color: var(--color-5);
+    background-color: rgba(247, 37, 133, 0.12);
+  }
+
+  .project-description {
+    gap: 16px;
+  }
+
+  .project-description > * {
+    scroll-margin-top: 70px;
+  }
+
+  .project-description .project-header h1 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  /* media fits the screen: video full width, screenshots scale down */
+  .project-description .screenshot-swiper .video-slide {
+    width: 100%;
+    height: auto;
+  }
+
+  .project-description .screenshot-swiper .video-slide iframe {
+    width: 100%;
+    height: auto;
+  }
+
+  .project-description .screenshot-swiper .screenshot-slide {
+    height: auto;
+  }
+
+  .project-description .screenshot-swiper .screenshot-slide img {
+    height: auto;
+    width: auto;
+    max-height: 320px;
+    max-width: calc(100vw - 48px);
+  }
 }
