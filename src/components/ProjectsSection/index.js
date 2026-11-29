@@ -28,7 +28,7 @@ function ProjectsSection() {
               slidesPerView: 1,
               slidesPerGroup: 1,
               grid: {
-                rows: 1,
+                rows: 2,
                 fill: "row",
               },
               spaceBetween: 18,
