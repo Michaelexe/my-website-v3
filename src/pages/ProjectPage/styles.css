@@ -90,6 +90,34 @@
   gap: 10px;
 }
 
+.project-links {
+  display: flex;
+  gap: 12px;
+}
+
+.project-links a {
+  color: var(--color-3);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 14px;
+  border: 1px solid rgba(161, 228, 241, 0.4);
+  border-radius: 999px;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.project-links a:hover {
+  color: var(--color-5);
+  border-color: var(--color-5);
+  transform: translateY(-2px);
+}
+
+.project-description a {
+  color: var(--color-5);
+}
+
 .project-header .stacks div {
   padding: 5px;
   border: 1px solid var(--color-3);

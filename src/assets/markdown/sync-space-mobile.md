@@ -41,3 +41,7 @@ To address this, SyncSpace unifies calendar events and to-dos under a single dat
 
 3. ### Automatic Google Calendar Synchronization
    Expand Google Calendar integration to support continuous, automatic two-way synchronization. This ensures changes made in either platform are reflected in real time, eliminating manual refreshes and maintaining a true single source of truth.
+
+4. ### SyncSpace on the Web
+
+   A Next.js web client is in progress, sharing the same Firebase backend. So far it has a scrolling calendar that tracks which days are on screen, drag-to-select date ranges for new events, recurring events, and a task panel.

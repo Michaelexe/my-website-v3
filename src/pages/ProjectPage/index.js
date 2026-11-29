@@ -165,6 +165,20 @@ function ProjectPage() {
                   return <div key={stack}>{stack}</div>;
                 })}
               </div>
+              {(currProject.github || currProject.live) && (
+                <div className="project-links">
+                  {currProject.live && (
+                    <a href={currProject.live} target="_blank" rel="noreferrer">
+                      Live site ↗
+                    </a>
+                  )}
+                  {currProject.github && (
+                    <a href={currProject.github} target="_blank" rel="noreferrer">
+                      GitHub ↗
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
             <hr />
             {(currProject?.videoLink || currProject?.screenshots) && (
@@ -215,6 +229,11 @@ function ProjectPage() {
                 h4: createHeadingRenderer("h4"),
                 h5: createHeadingRenderer("h5"),
                 h6: createHeadingRenderer("h6"),
+                a: ({ node, children, ...props }) => (
+                  <a {...props} target="_blank" rel="noreferrer">
+                    {children}
+                  </a>
+                ),
               }}
             >
               {markdown}
