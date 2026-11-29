@@ -1,16 +1,28 @@
 [
   {
     "name": "Locaro",
-    "stack": ["React", "Express", "PostgreSQL"],
+    "stack": [
+      "React",
+      "Express",
+      "PostgreSQL"
+    ],
     "description": "A hyperlocal eCommerce platform that allows local stores to sell their products online to customers around them. Integrated payment services, Elastic Search, maps, and more!",
     "image": "locaro.jpg",
     "markdown": "locaro.md",
-    "screenshots": ["locaro/1.webp", "locaro/2.webp", "locaro/3.webp"],
+    "screenshots": [
+      "locaro/1.webp",
+      "locaro/2.webp",
+      "locaro/3.webp"
+    ],
     "videoLink": "https://www.youtube.com/embed/MJAl7PDZScc"
   },
   {
     "name": "FitChek",
-    "stack": ["Flutter", "Firebase", "Python"],
+    "stack": [
+      "Flutter",
+      "Firebase",
+      "Python"
+    ],
     "description": "A social media app built around fashion and rating outfits. Applied a computer vision model to extract more data from each outfit, and personalization algorithms for a better feed.",
     "image": "fitchek.png",
     "markdown": "fitchek.md",
@@ -25,7 +37,10 @@
   },
   {
     "name": "SyncSpace (Mobile)",
-    "stack": ["Flutter", "Firebase"],
+    "stack": [
+      "Flutter",
+      "Firebase"
+    ],
     "description": "A calendar app that allows you to share your whole (or part) schedule among friends, family and coworkers. Making planning with busy schedules a lot more easier!",
     "image": "sync-space.webp",
     "markdown": "sync-space-mobile.md",
@@ -44,8 +59,14 @@
   },
   {
     "name": "S.A.G.E.",
-    "stack": ["React", "Flask", "PostgreSQL", "Docker"],
+    "stack": [
+      "React",
+      "Flask",
+      "PostgreSQL",
+      "Docker"
+    ],
     "description": "A student club and event management platform with a student-facing app and an executive portal. Includes JWT auth, role-based exec permissions, Cloudinary media and a class-schedule heatmap to find the best time for events.",
+    "image": "sage.svg",
     "markdown": "sage.md",
     "github": "https://github.com/Michaelexe/S.A.G.E.",
     "live": "https://sage-clubs.vercel.app",
@@ -62,27 +83,48 @@
   },
   {
     "name": "JP Handwriting - vialab",
-    "stack": ["React", "Firebase", "Canvas API"],
+    "stack": [
+      "React",
+      "Firebase",
+      "Canvas API"
+    ],
     "description": "A hiragana practice app for a university research lab: learners spell words by handwriting each character, which a recognition model reads, with hints and anonymous research logging.",
+    "image": "jp-handwriting.svg",
     "markdown": "jp-handwriting.md"
   },
   {
     "name": "HealthSync - HackHive 2025",
-    "stack": ["Next.js", "Together AI", "Llama 3.3"],
+    "stack": [
+      "Next.js",
+      "Together AI",
+      "Llama 3.3"
+    ],
     "description": "An AI medical-intake assistant that interviews patients like a nurse, one question at a time, by voice or text, and builds a structured SOAP chart in real time from the conversation.",
+    "image": "healthsync.webp",
     "markdown": "healthsync.md",
     "github": "https://github.com/Michaelexe/HealthSync"
   },
   {
     "name": "Level Up - HackHive 2024",
-    "stack": ["React", "Express", "PostgreSQL", "Azure"],
+    "stack": [
+      "React",
+      "Express",
+      "PostgreSQL",
+      "Azure"
+    ],
     "description": "A social platform for mind-body health where people ask for advice and share their wins, built around keeping the community positive. Includes a prototype of Azure AI Content Safety moderation.",
+    "image": "level-up.webp",
     "markdown": "level-up.md"
   },
   {
     "name": "CJS Performance - Website",
-    "stack": ["HTML", "CSS", "JavaScript"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "description": "A website for Coach Jules' athletic performance training: programs, services, testimonials and a blog. Blog posts are managed through a git-based CMS and turned into clean URLs by a GitHub Actions build step.",
+    "image": "cjs-performance.webp",
     "markdown": "cjs-performance.md",
     "github": "https://github.com/Michaelexe/CJS-website",
     "live": "https://cjsperformance.online",
@@ -95,8 +137,13 @@
   },
   {
     "name": "Sky White North - Website",
-    "stack": ["React", "Material UI", "Framer Motion"],
+    "stack": [
+      "React",
+      "Material UI",
+      "Framer Motion"
+    ],
     "description": "The website for a Canadian immigration consultancy, with in-depth guides for every pathway (including a page for each provincial nominee program), a nested navigation sidebar and built-in Calendly booking.",
+    "image": "sky-white-north.webp",
     "github": "https://github.com/Michaelexe/immigration-website",
     "markdown": "sky-white-north.md",
     "live": "https://skywhitenorth.com",
@@ -109,8 +156,14 @@
   },
   {
     "name": "EasyConnect - Hackville 2023",
-    "stack": ["React Native", "Socket.IO", "Python", "Selenium"],
+    "stack": [
+      "React Native",
+      "Socket.IO",
+      "Python",
+      "Selenium"
+    ],
     "description": "A mobile and desktop app that lets you control your computer from your phone over WebSockets: adjust volume and brightness, open apps, and play music.",
+    "image": "easyconnect.webp",
     "markdown": "easyconnect.md",
     "github": "https://github.com/Michaelexe/EasyConnect"
   }

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="S.A.G.E.">
+  <rect width="200" height="200" rx="36" fill="#221a2b"/>
+  <!-- calendar whose cells form an activity heatmap -->
+  <rect x="44" y="34" width="112" height="98" rx="12" fill="#2f2438" stroke="#e8a3b9" stroke-width="3"/>
+  <rect x="44" y="34" width="112" height="22" rx="12" fill="#e8a3b9"/>
+  <rect x="44" y="46" width="112" height="10" fill="#e8a3b9"/>
+  <rect x="68" y="26" width="6" height="18" rx="3" fill="#f6d6e1"/>
+  <rect x="126" y="26" width="6" height="18" rx="3" fill="#f6d6e1"/>
+  <g>
+    <rect x="54" y="64" width="16" height="12" rx="3" fill="#e8a3b9" opacity="0.25"/>
+    <rect x="74" y="64" width="16" height="12" rx="3" fill="#e8a3b9" opacity="0.55"/>
+    <rect x="94" y="64" width="16" height="12" rx="3" fill="#e8a3b9" opacity="0.9"/>
+    <rect x="114" y="64" width="16" height="12" rx="3" fill="#e8a3b9" opacity="0.6"/>
+    <rect x="134" y="64" width="12" height="12" rx="3" fill="#e8a3b9" opacity="0.3"/>
+    <rect x="54" y="81" width="16" height="12" rx="3" fill="#e8a3b9" opacity="0.4"/>
+    <rect x="74" y="81" width="16" height="12" rx="3" fill="#e8a3b9" opacity="0.95"/>
+    <rect x="94" y="81" width="16" height="12" rx="3" fill="#e8a3b9"/>
+    <rect x="114" y="81" width="16" height="12" rx="3" fill="#e8a3b9" opacity="0.8"/>
+    <rect x="134" y="81" width="12" height="12" rx="3" fill="#e8a3b9" opacity="0.35"/>
+    <rect x="54" y="98" width="16" height="12" rx="3" fill="#e8a3b9" opacity="0.2"/>
+    <rect x="74" y="98" width="16" height="12" rx="3" fill="#e8a3b9" opacity="0.5"/>
+    <rect x="94" y="98" width="16" height="12" rx="3" fill="#e8a3b9" opacity="0.7"/>
+    <rect x="114" y="98" width="16" height="12" rx="3" fill="#e8a3b9" opacity="0.45"/>
+    <rect x="134" y="98" width="12" height="12" rx="3" fill="#e8a3b9" opacity="0.15"/>
+    <rect x="54" y="115" width="16" height="9" rx="3" fill="#e8a3b9" opacity="0.15"/>
+    <rect x="74" y="115" width="16" height="9" rx="3" fill="#e8a3b9" opacity="0.3"/>
+    <rect x="94" y="115" width="16" height="9" rx="3" fill="#e8a3b9" opacity="0.25"/>
+  </g>
+  <text x="100" y="170" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="2" fill="#f2b8cb">S.A.G.E.</text>
+</svg>
