@@ -1,0 +1,229 @@
+.projects-page {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: rgba(1, 22, 39, 0.9);
+  padding: 90px 0px;
+}
+
+.project-page-container {
+  display: grid;
+  grid-template-columns: 250px 1fr 250px;
+  max-width: 1600px;
+  width: 100%;
+  gap: 40px;
+  padding: 0px 20px;
+}
+
+.project-page-container > * {
+  min-width: 0;
+}
+
+.project-list {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--color-3);
+  height: fit-content;
+}
+
+.project-back-button {
+  align-self: flex-start;
+  margin-bottom: 12px;
+  border: 1px solid var(--color-3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-3);
+  padding: 8px 14px;
+  cursor: pointer;
+  font: inherit;
+  transition: all 0.2s ease;
+}
+
+.project-back-button:hover {
+  color: var(--color-5);
+  border-color: var(--color-5);
+  transform: translateX(-2px);
+}
+
+.project-list a {
+  color: var(--color-3);
+  text-decoration: none;
+  transition: all 50ms ease-in;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.project-list .active {
+  color: var(--color-5);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 50ms ease-in;
+}
+
+.project-list a:hover {
+  font-size: 18px;
+  color: var(--color-5);
+}
+
+.project-description {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.project-description .project-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.project-header .stacks {
+  display: flex;
+  gap: 10px;
+}
+
+.project-links {
+  display: flex;
+  gap: 12px;
+}
+
+.project-links a {
+  color: var(--color-3);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 14px;
+  border: 1px solid rgba(161, 228, 241, 0.4);
+  border-radius: 999px;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.project-links a:hover {
+  color: var(--color-5);
+  border-color: var(--color-5);
+  transform: translateY(-2px);
+}
+
+.project-description a {
+  color: var(--color-5);
+}
+
+.project-header .stacks div {
+  padding: 5px;
+  border: 1px solid var(--color-3);
+  border-radius: 5px;
+}
+
+.project-description {
+  width: 100%;
+}
+
+.project-description .screenshot-swiper {
+  width: 100%;
+}
+
+.project-description .screenshot-swiper .video-slide {
+  height: 400px;
+  width: fit-content;
+}
+
+.project-description .screenshot-swiper .video-slide iframe {
+  border: none;
+  outline: none;
+  height: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 10px;
+}
+
+.project-description .screenshot-swiper .screenshot-slide {
+  height: 400px;
+  width: fit-content;
+}
+
+.project-description .screenshot-swiper .screenshot-slide img {
+  height: 100%;
+  border-radius: 10px;
+}
+
+.project-description > * {
+  scroll-margin-top: 90px;
+}
+
+.project-description ol,
+.project-description ul {
+  margin-left: 20px;
+  margin-bottom: -20px;
+}
+
+.project-description ol li,
+.project-description ul li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  counter-increment: list-counter;
+}
+
+.project-description ol > li::before {
+  position: absolute;
+  left: -20px;
+  top: 2px;
+  content: counter(list-counter) ". "; /* Step 3 */
+}
+
+.project-description ul li::before {
+  content: "•";
+  position: absolute;
+  left: -20px;
+  top: 0px;
+}
+
+.project-table {
+  color: var(--color-3);
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+
+.project-table h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toc-list li {
+  font-size: 14px;
+  color: var(--color-3);
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.toc-list li:hover {
+  color: var(--color-5);
+}
+
+.toc-list li.active {
+  color: var(--color-5);
+  font-weight: 600;
+  border-left: 2px solid var(--color-5);
+  padding-left: 8px;
+  margin-left: -10px;
+}

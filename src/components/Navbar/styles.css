@@ -6,7 +6,18 @@
   height: 80px;
   z-index: 10;
   align-items: center;
-  transition: all 200ms ease-in;
+  transition:
+    background-color 200ms ease-in,
+    transform 300ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+body.scrolled .navbar {
+  background-color: rgba(1, 22, 39, 0.95);
+}
+
+/* slide away while scrolling down; keep it reachable for keyboard users */
+body.nav-hidden .navbar:not(:focus-within) {
+  transform: translateY(-100%);
 }
 
 .navbar img {
@@ -100,7 +111,7 @@
   }
 
   .navbar {
-    position: absolute;
+    position: fixed;
     top: 0px;
     height: 55px;
     padding: 0px 10px;

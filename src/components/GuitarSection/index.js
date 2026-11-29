@@ -31,7 +31,7 @@ function GuitarSection() {
                 key={name}
                 className="guitar-card"
                 style={{
-                  backgroundImage: `url(./assets/guitarCoverImg/${song.coverImage})`,
+                  backgroundImage: `url(${process.env.PUBLIC_URL}/assets/guitarCoverImg/${song.coverImage})`,
                 }}
               >
                 <div className="guitar-card-info flexColumn flexJustifyCenter">

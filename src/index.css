@@ -2,7 +2,7 @@
   margin: 0px;
   padding: 0px;
   box-sizing: border-box;
-  text-shadow: 0px 0px 10px black;
+  text-shadow: none;
 }
 
 :root {
@@ -14,9 +14,11 @@
 }
 
 body {
+  color: var(--color-3);
   background-color: var(--color-1);
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   font-family: Montserrat;
 }
@@ -25,21 +27,22 @@ body {
   height: 100%;
   overflow-y: scroll;
   overflow-x: hidden;
+  /* Scroll position is managed per-route in AnimatedRoutes; the browser's
+     anchoring would otherwise "correct" it while the page settles. */
+  overflow-anchor: none;
 }
 
+/* containing block for the outgoing page during route transitions */
 #blur-wrapper {
-  transition: all 0.2s ease-in;
+  position: relative;
 }
 
-/* fade in classes */
-.fade-in {
-  opacity: 0;
-  transition: opacity 1000ms ease-in;
+/* the incoming page always paints above the one animating out */
+[data-route-key] {
+  position: relative;
+  z-index: 1;
 }
 
-.fade-in.appear {
-  opacity: 1;
-}
 
 /* flex box classes */
 .flex {
@@ -79,7 +82,7 @@ body {
   color: var(--color-5);
   font-weight: 400;
   margin: 1vh 0px;
-  text-shadow: 0px 0px 5px var(--color-5);
+  text-shadow: 0px 0px 2px rgba(247, 37, 133, 0.3);
 }
 
 .overlay {
@@ -90,6 +93,20 @@ body {
   right: 0;
   bottom: 0;
   z-index: 20;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+hr {
+  border: none;
+  border-top: 2px solid var(--color-3);
+  background-color: transparent;
 }
 
 @media (max-width: 720px) {

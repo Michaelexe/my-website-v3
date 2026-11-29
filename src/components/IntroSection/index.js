@@ -11,7 +11,7 @@ function IntroSection() {
         <div className=" introText flexColumn">
           <h1 className="HTMLTags">{"<intro>"}</h1>
           <h2>Michael Ispahani.</h2>
-          <h3>Co-founder of Locaro</h3>
+          <h3>Full Stack Developer</h3>
           <p>
             A{" "}
             {Math.floor(
