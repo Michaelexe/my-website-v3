@@ -5,26 +5,12 @@
   padding: 90px 0px;
 }
 
-.guitar-page .back-button {
+.guitar-page .guitar-page__back {
   position: sticky;
   top: 90px;
-  margin: 0 auto 0 20px;
-  color: var(--color-3);
-  fill: currentColor;
-  font-size: 20px;
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  font: inherit;
-}
-
-.guitar-page .back-button svg {
-  height: 40px;
-  width: 40px;
+  z-index: 2;
+  align-self: flex-start;
+  margin-left: 20px;
 }
 
 .guitar-page .container {
@@ -84,7 +70,7 @@
     object-position: 0 70%;
   }
 
-  .guitar-page .back-button {
+  .guitar-page .guitar-page__back {
     top: 20px;
   }
 

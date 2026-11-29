@@ -1,13 +1,13 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import data from "../../assets/guitar.json";
+import BackButton from "../../components/BackButton";
 import "./styles.css";
 
 function GuitarPage() {
   const { name } = useParams();
-  const navigate = useNavigate();
   return (
     <motion.div
       className="guitar-page flexColumn flexAlignCenter"
@@ -16,16 +16,7 @@ function GuitarPage() {
       exit={{ x: "100%" }}
       transition={{ duration: 0.2 }}
     >
-      <button
-        type="button"
-        className="back-button"
-        onClick={() => navigate(-1)}
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
-          <path d="M400-80 0-480l400-400 71 71-329 329 329 329-71 71Z" />
-        </svg>
-        Back
-      </button>
+      <BackButton className="guitar-page__back" />
       <div className="container">
         <div className="video">
           <video controls playsInline preload="metadata">

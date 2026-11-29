@@ -1,23 +1,41 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { NavLink, useNavigate, useParams } from "react-router-dom";
+import { NavLink, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import projects from "../../assets/projects.json";
+import useMediaQuery from "../../hooks/useMediaQuery";
+import BackButton from "../../components/BackButton";
 
 import "./styles.css";
 import "swiper/css";
 
 function ProjectPage() {
   const { name } = useParams();
-  const navigate = useNavigate();
   const [currProject, setCurrProject] = useState();
   const [markdown, setMarkdown] = useState();
   const [headings, setHeadings] = useState([]);
   const [activeHeading, setActiveHeading] = useState("");
   const headingElementsRef = useRef({});
+  const projectListRef = useRef(null);
+  const tocDetailsRef = useRef(null);
+  // tablets/phones: table of contents collapses into the article
+  const compactToc = useMediaQuery("(max-width: 1199px)");
+  // phones: the project list becomes a horizontal row of chips
+  const isPhone = useMediaQuery("(max-width: 899px)");
+
+  // keep the current project's chip in view (without scrolling the page)
+  useEffect(() => {
+    const list = projectListRef.current;
+    if (!isPhone || !list) return;
+    const active = list.querySelector("a.active");
+    if (!active) return;
+    const left =
+      active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
+    list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }, [name, isPhone]);
 
   const createHeadingRenderer =
     (Tag) =>
@@ -132,14 +150,8 @@ function ProjectPage() {
       transition={{ duration: 0.2 }}
     >
       <div className="project-page-container">
-        <div className="project-list">
-          <button
-            type="button"
-            className="project-back-button"
-            onClick={() => navigate(-1)}
-          >
-            Back
-          </button>
+        <div className="project-list" ref={projectListRef}>
+          <BackButton className="project-back-button" />
           <h3>Projects</h3>
           {projects.map((project) => {
             return (
@@ -181,6 +193,26 @@ function ProjectPage() {
               )}
             </div>
             <hr />
+            {compactToc && headings?.length > 0 && (
+              <details className="toc-collapsible" ref={tocDetailsRef}>
+                <summary>On this page</summary>
+                <ul className="toc-list">
+                  {headings.map((heading, index) => (
+                    <li
+                      key={`heading-${index}`}
+                      className={activeHeading === heading.id ? "active" : ""}
+                      style={{ marginLeft: `${(heading.level - 1) * 15}px` }}
+                      onClick={() => {
+                        if (tocDetailsRef.current) tocDetailsRef.current.open = false;
+                        scrollToHeading(heading.id);
+                      }}
+                    >
+                      {heading.title}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
             {(currProject?.videoLink || currProject?.screenshots) && (
               <>
                 <Swiper
@@ -240,7 +272,7 @@ function ProjectPage() {
             </ReactMarkdown>
           </motion.div>
         ) : null}
-        {currProject && headings?.length > 0 && (
+        {!compactToc && currProject && headings?.length > 0 && (
           <div className="project-table">
             <h3>Table of Contents</h3>
             <ul className="toc-list">
