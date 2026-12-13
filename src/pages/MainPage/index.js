@@ -7,7 +7,6 @@ import ProjectsSection from "../../components/ProjectsSection/index.js";
 import SkillsSection from "../../components/SkillsSection";
 import WorkSection from "../../components/WorkSection/index.js";
 import GuitarSection from "../../components/GuitarSection/index.js";
-import ContactSection from "../../components/ContactSection/index.js";
 
 function MainPage() {
   const location = useLocation();
@@ -36,7 +35,6 @@ function MainPage() {
       <ProjectsSection />
       <SkillsSection />
       <GuitarSection />
-      <ContactSection />
     </motion.div>
   );
 }

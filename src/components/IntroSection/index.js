@@ -3,6 +3,7 @@ import React from "react";
 import "./styles.css";
 import myImage from "./assets/myImage4.jpg";
 import resume from "../../assets/Resume.pdf";
+import { BOOKING_URL, openBooking } from "../BookingModal";
 
 function IntroSection() {
   return (
@@ -26,7 +27,7 @@ function IntroSection() {
             <a download="resume.pdf" href={resume} className="button">
               Resume
             </a>
-            <a className="button" href="#contact">
+            <a className="button" href={BOOKING_URL} onClick={openBooking}>
               Contact Me
             </a>
           </div>

@@ -118,15 +118,15 @@ hr {
    outranks the per-section rules. */
 #blur-wrapper #thirdPage,
 #blur-wrapper .skills,
-#blur-wrapper #guitar,
-#blur-wrapper #contact {
+#blur-wrapper #guitar {
   margin-top: 0;
   margin-bottom: 0;
   padding-top: var(--section-gap);
   min-height: 0;
 }
 
-#blur-wrapper #contact {
+/* Guitar is the last section: space below it before the page ends. */
+#blur-wrapper #guitar {
   padding-bottom: var(--section-gap);
 }
 
