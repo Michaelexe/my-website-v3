@@ -3,6 +3,7 @@ import { BrowserRouter } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import AnimatedRoutes from "./components/AnimatedRoutes.js";
 import GuitarBackground from "./components/GuitarBackground";
+import BookingModal from "./components/BookingModal";
 
 function App() {
   const navbarRef = useRef();
@@ -52,6 +53,7 @@ function App() {
       <div id="blur-wrapper">
         <AnimatedRoutes />
       </div>
+      <BookingModal />
     </BrowserRouter>
   );
 }

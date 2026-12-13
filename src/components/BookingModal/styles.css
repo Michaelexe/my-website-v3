@@ -1,0 +1,105 @@
+.booking-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(1, 22, 39, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.booking-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 760px;
+  height: min(860px, 100%);
+  background-color: var(--color-2);
+  border: 1px solid rgba(161, 228, 241, 0.25);
+  border-radius: 10px;
+  box-shadow: 0px 18px 40px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.booking-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 18px;
+}
+
+.booking-modal__bar a {
+  color: var(--color-3);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 100ms ease-in;
+}
+
+.booking-modal__bar a:hover {
+  color: var(--color-5);
+}
+
+.booking-modal__close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-3);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 100ms ease-in;
+}
+
+.booking-modal__close:focus {
+  outline: none;
+}
+
+.booking-modal__close:focus-visible {
+  outline: 2px solid var(--color-3);
+}
+
+.booking-modal__close:hover {
+  background-color: var(--color-1);
+  color: var(--color-5);
+}
+
+.booking-modal__frame {
+  position: relative;
+  flex: 1;
+  background-color: var(--color-1);
+}
+
+.booking-modal__frame iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  opacity: 0;
+  transition: opacity 250ms ease-in;
+}
+
+.booking-modal__frame iframe.loaded {
+  opacity: 1;
+}
+
+.booking-modal__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-3);
+  font-size: 18px;
+  opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+  .booking-overlay {
+    padding: 10px;
+  }
+}

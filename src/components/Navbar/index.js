@@ -3,6 +3,7 @@ import React, { useRef, useState } from "react";
 import SocialLinks from "../SocialLinks/index.js";
 import JumpLinks from "../JumpLinks/index.js";
 import useJumpTo from "../../hooks/useJumpTo";
+import { BOOKING_URL, openBooking } from "../BookingModal";
 
 import "./styles.css";
 import logo from "../../assets/logo.png";
@@ -47,7 +48,6 @@ function Navbar({ navbarRef }) {
             ["secondPage", "Work"],
             ["thirdPage", "Projects"],
             ["guitar", "Guitar"],
-            ["contact", "Contact"],
           ].map(([id, label]) => (
             <a
               key={id}
@@ -58,6 +58,10 @@ function Navbar({ navbarRef }) {
               {label}
             </a>
           ))}
+          {/* Opens the booking pop-up (the menu closes on the same click). */}
+          <a href={BOOKING_URL} className="menu__jumps" onClick={openBooking}>
+            Contact
+          </a>
           <div className="menu__socials flex flexAlignCenter">
             <a
               href="https://www.linkedin.com/in/michael-ispahani-56a788224/"
