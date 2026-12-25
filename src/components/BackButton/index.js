@@ -1,18 +1,19 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 
+import useGoHome from "../../hooks/useGoHome";
 import "./styles.css";
 
-// Shared "Back" button for the project and guitar pages. Placement (sticky,
-// margins, etc.) is left to the page via className.
+// Shared "Back" button for the project and guitar pages: returns to where you
+// left off on the home page. Placement (sticky, margins, etc.) is left to the
+// page via className.
 function BackButton({ className = "" }) {
-  const navigate = useNavigate();
+  const goHome = useGoHome();
 
   return (
     <button
       type="button"
       className={`back-btn ${className}`.trim()}
-      onClick={() => navigate(-1)}
+      onClick={goHome}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

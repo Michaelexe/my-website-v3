@@ -9,6 +9,10 @@ import "swiper/css/pagination";
 import data from "../../assets/projects.json";
 import { Link } from "react-router-dom";
 
+// The page of cards last shown, kept while a project is open so coming back
+// to the home page shows the same cards.
+let lastSlide = 0;
+
 function ProjectsSection() {
   const projectList = data;
   return (
@@ -23,6 +27,10 @@ function ProjectsSection() {
           </button>
         </div>
         <Swiper
+          initialSlide={lastSlide}
+          onSlideChange={(swiper) => {
+            lastSlide = swiper.activeIndex;
+          }}
           breakpoints={{
             0: {
               slidesPerView: 1,

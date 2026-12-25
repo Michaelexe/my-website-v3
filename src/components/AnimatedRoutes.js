@@ -10,6 +10,7 @@ import {
 import MainPage from "../pages/MainPage/index.js";
 import GuitarPage from "../pages/GuitarPage/index.js";
 import ProjectPage from "../pages/ProjectPage/index.js";
+import { recordPage } from "../hooks/useGoHome";
 
 // How long to keep re-applying a restored scroll position while the page
 // finishes laying out (images, swiper, etc.) and can't scroll that far yet.
@@ -21,6 +22,7 @@ function AnimatedRoutes() {
   const scrollPositionsRef = useRef({});
 
   useLayoutEffect(() => {
+    recordPage(location.pathname);
     const root = document.getElementById("root");
     if (!root) return undefined;
     const scrollPositions = scrollPositionsRef.current;
