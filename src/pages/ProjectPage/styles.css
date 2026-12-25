@@ -131,6 +131,47 @@
   border-radius: 10px;
 }
 
+/* touch screens: thumbnail shown until the video is tapped */
+.project-description .video-poster {
+  position: relative;
+  display: block;
+  height: 100%;
+  aspect-ratio: 16/9;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #000;
+  cursor: pointer;
+}
+
+.project-description .video-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-description .video-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: rgba(1, 22, 39, 0.8);
+}
+
+.project-description .video-play::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 25px;
+  border-style: solid;
+  border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent #fff;
+}
+
 .project-description .screenshot-swiper .screenshot-slide {
   height: 400px;
   width: fit-content;
@@ -365,13 +406,15 @@
     line-height: 1.2;
   }
 
-  /* media fits the screen: video full width, screenshots scale down */
+  /* media fits the screen: video leaves the next slide peeking in (so there is
+     something to swipe while it plays), screenshots scale down */
   .project-description .screenshot-swiper .video-slide {
-    width: 100%;
+    width: calc(100% - 44px);
     height: auto;
   }
 
-  .project-description .screenshot-swiper .video-slide iframe {
+  .project-description .screenshot-swiper .video-slide iframe,
+  .project-description .screenshot-swiper .video-poster {
     width: 100%;
     height: auto;
   }
