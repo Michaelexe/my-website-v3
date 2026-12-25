@@ -161,11 +161,18 @@
   counter-increment: list-counter;
 }
 
+/* room for two-digit numbers */
+.project-description ol {
+  margin-left: 30px;
+}
+
+/* anchored to the text, so the gap is the same however wide the number is */
 .project-description ol > li::before {
   position: absolute;
-  left: -20px;
+  right: calc(100% + 8px);
   top: 2px;
-  content: counter(list-counter) ". "; /* Step 3 */
+  white-space: nowrap;
+  content: counter(list-counter) ".";
 }
 
 .project-description ul li::before {
