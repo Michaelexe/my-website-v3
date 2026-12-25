@@ -25,26 +25,27 @@
   },
   {
     "name": "SyncSpace",
-    "stack": ["Flutter", "Next.js", "Firebase", "Kotlin"],
-    "description": "A time-blocking calendar for phone and web. Share your schedule with friends and groups, see when everyone is free, and track daily habits on a GitHub-style graph.",
+    "stack": ["Flutter", "Next.js", "Firebase", "Kotlin", "MCP"],
+    "description": "A time-blocking calendar for people who plan together, on web and Android. See when friends and groups are free, share a booking link, track habits, and let your AI assistant plan with you.",
     "image": "sync-space.webp",
     "markdown": "sync-space.md",
     "live": "https://syncspace.michaelexe.com",
+    "videoLink": "https://www.youtube.com/embed/VJWCWWJ5FTs",
     "screenshots": [
       "sync-space/web-1.webp",
       "sync-space/web-2.webp",
       "sync-space/web-3.webp",
       "sync-space/web-4.webp",
+      "sync-space/web-5.webp",
+      "sync-space/web-6.webp",
+      "sync-space/web-7.webp",
+      "sync-space/web-8.webp",
+      "sync-space/web-9.webp",
+      "sync-space/web-10.webp",
       "sync-space/mobile-1.webp",
       "sync-space/mobile-2.webp",
       "sync-space/mobile-3.webp",
-      "sync-space/mobile-4.webp",
-      "sync-space/mobile-5.webp",
-      "sync-space/mobile-6.webp",
-      "sync-space/mobile-7.webp",
-      "sync-space/mobile-8.webp",
-      "sync-space/mobile-9.webp",
-      "sync-space/mobile-10.webp"
+      "sync-space/mobile-4.webp"
     ]
   },
   {
