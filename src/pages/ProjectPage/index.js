@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { FreeMode } from "swiper/modules";
+import { A11y, FreeMode } from "swiper/modules";
 import { NavLink, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
@@ -10,6 +10,7 @@ import projects from "../../assets/projects.json";
 import useMediaQuery from "../../hooks/useMediaQuery";
 import BackButton from "../../components/BackButton";
 import ProjectVideo from "./ProjectVideo";
+import ScreenshotViewer from "./ScreenshotViewer";
 
 import "./styles.css";
 import "swiper/css";
@@ -29,6 +30,8 @@ function ProjectPage() {
   const [markdown, setMarkdown] = useState();
   const [headings, setHeadings] = useState([]);
   const [activeHeading, setActiveHeading] = useState("");
+  const [openScreenshot, setOpenScreenshot] = useState(null);
+  const swiperRef = useRef(null);
   const headingElementsRef = useRef({});
   const projectListRef = useRef(null);
   const tocDetailsRef = useRef(null);
@@ -72,6 +75,7 @@ function ProjectPage() {
     const project = projects.find((p) => p.name === name);
     setCurrProject(project);
     setActiveHeading("");
+    setOpenScreenshot(null);
 
     if (project?.markdown) {
       import(`../../assets/markdown/${project.markdown}`)
@@ -228,7 +232,8 @@ function ProjectPage() {
               <>
                 <Swiper
                   className="screenshot-swiper"
-                  modules={[FreeMode]}
+                  modules={[A11y, FreeMode]}
+                  onSwiper={(swiper) => (swiperRef.current = swiper)}
                   onSlidesUpdated={updateSnapping}
                   slidesPerView={"auto"}
                   spaceBetween={20}
@@ -243,23 +248,42 @@ function ProjectPage() {
                   )}
                   {currProject.screenshots &&
                     currProject.screenshots.map((screenshot, index) => {
+                      const src = require(
+                        `../../assets/screenshots/${screenshot}`,
+                      );
+                      const alt = `${currProject.name} screenshot ${index + 1}`;
                       return (
                         <SwiperSlide
                           key={`screenshot-${index}`}
                           className="screenshot-slide"
                         >
-                          <img
-                            src={require(
-                              `../../assets/screenshots/${screenshot}`,
-                            )}
-                            alt={`${currProject.name} screenshot ${index + 1}`}
-                            loading="lazy"
-                            decoding="async"
-                          />
+                          <button
+                            type="button"
+                            className="screenshot-open"
+                            aria-label={`View ${alt} full size`}
+                            onClick={() => {
+                              // false right after a swipe
+                              if (swiperRef.current?.allowClick) {
+                                setOpenScreenshot({ src, alt });
+                              }
+                            }}
+                          >
+                            <img
+                              src={src}
+                              alt={alt}
+                              loading="lazy"
+                              decoding="async"
+                              draggable={false}
+                            />
+                          </button>
                         </SwiperSlide>
                       );
                     })}
                 </Swiper>
+                <ScreenshotViewer
+                  screenshot={openScreenshot}
+                  onClose={() => setOpenScreenshot(null)}
+                />
                 <hr />
               </>
             )}
