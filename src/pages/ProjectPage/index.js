@@ -8,6 +8,7 @@ import remarkGfm from "remark-gfm";
 import projects from "../../assets/projects.json";
 import useMediaQuery from "../../hooks/useMediaQuery";
 import BackButton from "../../components/BackButton";
+import ProjectVideo from "./ProjectVideo";
 
 import "./styles.css";
 import "swiper/css";
@@ -222,12 +223,10 @@ function ProjectPage() {
                 >
                   {currProject.videoLink && (
                     <SwiperSlide className="video-slide">
-                      <iframe
+                      <ProjectVideo
                         src={currProject.videoLink}
                         title={`${currProject.name} video`}
-                        loading="lazy"
-                        allowFullScreen
-                      ></iframe>
+                      />
                     </SwiperSlide>
                   )}
                   {currProject.screenshots &&
