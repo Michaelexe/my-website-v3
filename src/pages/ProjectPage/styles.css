@@ -114,12 +114,14 @@
   width: 100%;
 }
 
+/* everything in the gallery is this tall; widths follow each item's proportions */
 .project-description .screenshot-swiper {
+  --gallery-height: 400px;
   width: 100%;
 }
 
 .project-description .screenshot-swiper .video-slide {
-  height: 400px;
+  height: var(--gallery-height);
   width: fit-content;
 }
 
@@ -173,12 +175,15 @@
 }
 
 .project-description .screenshot-swiper .screenshot-slide {
-  height: 400px;
+  height: var(--gallery-height);
   width: fit-content;
 }
 
 .project-description .screenshot-swiper .screenshot-slide img {
+  display: block;
   height: 100%;
+  width: auto;
+  max-width: none;
   border-radius: 10px;
 }
 
@@ -406,27 +411,9 @@
     line-height: 1.2;
   }
 
-  /* media fits the screen: video leaves the next slide peeking in (so there is
-     something to swipe while it plays), screenshots scale down */
-  .project-description .screenshot-swiper .video-slide {
-    width: calc(100% - 44px);
-    height: auto;
-  }
-
-  .project-description .screenshot-swiper .video-slide iframe,
-  .project-description .screenshot-swiper .video-poster {
-    width: 100%;
-    height: auto;
-  }
-
-  .project-description .screenshot-swiper .screenshot-slide {
-    height: auto;
-  }
-
-  .project-description .screenshot-swiper .screenshot-slide img {
-    height: auto;
-    width: auto;
-    max-height: 320px;
-    max-width: calc(100vw - 48px);
+  /* as tall as a 16:9 video that leaves the next slide peeking in, so there is
+     something to swipe while it plays (76px = page padding, gap and peek) */
+  .project-description .screenshot-swiper {
+    --gallery-height: min(320px, calc((100vw - 76px) * 9 / 16));
   }
 }

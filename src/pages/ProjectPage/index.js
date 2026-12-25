@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { FreeMode } from "swiper/modules";
 import { NavLink, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
@@ -12,6 +13,15 @@ import ProjectVideo from "./ProjectVideo";
 
 import "./styles.css";
 import "swiper/css";
+import "swiper/css/free-mode";
+
+// Snapping always lines up a slide's left edge, which would hide the far end of
+// a screenshot wider than the gallery, so galleries with one scroll freely.
+const updateSnapping = (swiper) => {
+  swiper.params.freeMode.enabled = swiper.slidesSizesGrid.some(
+    (width) => width > swiper.size * 1.05,
+  );
+};
 
 function ProjectPage() {
   const { name } = useParams();
@@ -218,6 +228,8 @@ function ProjectPage() {
               <>
                 <Swiper
                   className="screenshot-swiper"
+                  modules={[FreeMode]}
+                  onSlidesUpdated={updateSnapping}
                   slidesPerView={"auto"}
                   spaceBetween={20}
                 >
