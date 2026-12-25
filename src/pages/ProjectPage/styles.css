@@ -114,12 +114,14 @@
   width: 100%;
 }
 
+/* everything in the gallery is this tall; widths follow each item's proportions */
 .project-description .screenshot-swiper {
+  --gallery-height: 400px;
   width: 100%;
 }
 
 .project-description .screenshot-swiper .video-slide {
-  height: 400px;
+  height: var(--gallery-height);
   width: fit-content;
 }
 
@@ -173,13 +175,75 @@
 }
 
 .project-description .screenshot-swiper .screenshot-slide {
-  height: 400px;
+  height: var(--gallery-height);
   width: fit-content;
 }
 
 .project-description .screenshot-swiper .screenshot-slide img {
+  display: block;
   height: 100%;
+  width: auto;
+  max-width: none;
   border-radius: 10px;
+}
+
+.project-description .screenshot-open {
+  display: block;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  cursor: zoom-in;
+}
+
+.project-description .screenshot-open:focus-visible {
+  outline: 2px solid var(--color-5);
+  outline-offset: -2px;
+}
+
+/* ---- full-size screenshot ---- */
+.screenshot-viewer {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-out;
+}
+
+.screenshot-viewer[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screenshot-viewer::backdrop {
+  background-color: rgba(1, 12, 22, 0.94);
+}
+
+.screenshot-viewer img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.screenshot-viewer-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-3);
+  border-radius: 50%;
+  background-color: rgba(1, 22, 39, 0.85);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .project-description > * {
@@ -406,27 +470,9 @@
     line-height: 1.2;
   }
 
-  /* media fits the screen: video leaves the next slide peeking in (so there is
-     something to swipe while it plays), screenshots scale down */
-  .project-description .screenshot-swiper .video-slide {
-    width: calc(100% - 44px);
-    height: auto;
-  }
-
-  .project-description .screenshot-swiper .video-slide iframe,
-  .project-description .screenshot-swiper .video-poster {
-    width: 100%;
-    height: auto;
-  }
-
-  .project-description .screenshot-swiper .screenshot-slide {
-    height: auto;
-  }
-
-  .project-description .screenshot-swiper .screenshot-slide img {
-    height: auto;
-    width: auto;
-    max-height: 320px;
-    max-width: calc(100vw - 48px);
+  /* as tall as a 16:9 video that leaves the next slide peeking in, so there is
+     something to swipe while it plays (76px = page padding, gap and peek) */
+  .project-description .screenshot-swiper {
+    --gallery-height: min(320px, calc((100vw - 76px) * 9 / 16));
   }
 }
