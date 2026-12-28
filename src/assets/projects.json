@@ -9,23 +9,15 @@
       "locaro/1.webp",
       "locaro/2.webp",
       "locaro/3.webp",
-      "locaro/4.webp"
+      "locaro/4.webp",
+      "locaro/5.webp",
+      "locaro/6.webp",
+      "locaro/7.webp",
+      "locaro/8.webp",
+      "locaro/9.webp",
+      "locaro/10.webp"
     ],
     "videoLink": "https://www.youtube.com/embed/MJAl7PDZScc"
-  },
-  {
-    "name": "FitChek",
-    "stack": ["Flutter", "Firebase", "Python"],
-    "description": "A social media app built around fashion and rating outfits. Applied a computer vision model to extract more data from each outfit, and personalization algorithms for a better feed.",
-    "image": "fitchek.png",
-    "markdown": "fitchek.md",
-    "screenshots": [
-      "fitchek/1.webp",
-      "fitchek/2.webp",
-      "fitchek/3.webp",
-      "fitchek/4.webp",
-      "fitchek/5.webp"
-    ]
   },
   {
     "name": "SyncSpace",
@@ -40,59 +32,32 @@
       "sync-space/2.webp",
       "sync-space/3.webp",
       "sync-space/4.webp",
-      "sync-space/5.webp"
+      "sync-space/5.webp",
+      "sync-space/6.webp",
+      "sync-space/7.webp",
+      "sync-space/8.webp",
+      "sync-space/9.webp",
+      "sync-space/10.webp",
+      "sync-space/11.webp",
+      "sync-space/12.webp"
     ]
   },
   {
-    "name": "S.A.G.E.",
-    "stack": ["React", "Flask", "PostgreSQL", "Docker"],
-    "description": "A student club and event management platform with a student-facing app and an executive portal. Includes JWT auth, role-based exec permissions, Cloudinary media and a class-schedule heatmap to find the best time for events.",
-    "image": "sage.svg",
-    "markdown": "sage.md",
-    "github": "https://github.com/Michaelexe/S.A.G.E.",
-    "live": "https://sage-clubs.vercel.app",
+    "name": "FitChek",
+    "stack": ["Flutter", "Firebase", "Python"],
+    "description": "A social media app built around fashion and rating outfits. Applied a computer vision model to extract more data from each outfit, and personalization algorithms for a better feed.",
+    "image": "fitchek.png",
+    "markdown": "fitchek.md",
     "screenshots": [
-      "sage/1.webp",
-      "sage/2.webp",
-      "sage/3.webp",
-      "sage/4.webp"
-    ]
-  },
-  {
-    "name": "JP Handwriting - vialab",
-    "stack": ["React", "Firebase", "Canvas API"],
-    "description": "A hiragana practice app for a university research lab: learners spell words by handwriting each character, which a recognition model reads, with hints and anonymous research logging.",
-    "image": "jp-handwriting.svg",
-    "markdown": "jp-handwriting.md",
-    "screenshots": [
-      "jp-handwriting/1.webp",
-      "jp-handwriting/2.webp",
-      "jp-handwriting/3.webp"
-    ]
-  },
-  {
-    "name": "HealthSync - HackHive 2025",
-    "stack": ["Next.js", "Together AI", "Llama 3.3"],
-    "description": "An AI medical-intake assistant that interviews patients like a nurse, one question at a time, by voice or text, and builds a structured SOAP chart in real time from the conversation.",
-    "image": "healthsync.webp",
-    "markdown": "healthsync.md",
-    "github": "https://github.com/Michaelexe/HealthSync",
-    "screenshots": [
-      "healthsync/1.webp",
-      "healthsync/2.webp",
-      "healthsync/3.webp"
-    ]
-  },
-  {
-    "name": "Level Up - HackHive 2024",
-    "stack": ["React", "Express", "PostgreSQL", "Azure"],
-    "description": "A social platform for mind-body health where people ask for advice and share their wins, built around keeping the community positive. Includes a prototype of Azure AI Content Safety moderation.",
-    "image": "level-up.webp",
-    "markdown": "level-up.md",
-    "screenshots": [
-      "level-up/1.webp",
-      "level-up/2.webp",
-      "level-up/3.webp"
+      "fitchek/1.webp",
+      "fitchek/2.webp",
+      "fitchek/3.webp",
+      "fitchek/4.webp",
+      "fitchek/5.webp",
+      "fitchek/6.webp",
+      "fitchek/7.webp",
+      "fitchek/8.webp",
+      "fitchek/9.webp"
     ]
   },
   {
@@ -107,7 +72,11 @@
       "cjs-performance/1.webp",
       "cjs-performance/2.webp",
       "cjs-performance/3.webp",
-      "cjs-performance/4.webp"
+      "cjs-performance/4.webp",
+      "cjs-performance/5.webp",
+      "cjs-performance/6.webp",
+      "cjs-performance/7.webp",
+      "cjs-performance/8.webp"
     ]
   },
   {
@@ -122,7 +91,75 @@
       "sky-white-north/1.webp",
       "sky-white-north/2.webp",
       "sky-white-north/3.webp",
-      "sky-white-north/4.webp"
+      "sky-white-north/4.webp",
+      "sky-white-north/5.webp",
+      "sky-white-north/6.webp",
+      "sky-white-north/7.webp",
+      "sky-white-north/8.webp"
+    ]
+  },
+  {
+    "name": "S.A.G.E.",
+    "stack": ["React", "Flask", "PostgreSQL", "Docker"],
+    "description": "A student club and event management platform with a student-facing app and an executive portal. Includes JWT auth, role-based exec permissions, Cloudinary media and a class-schedule heatmap to find the best time for events.",
+    "image": "sage.svg",
+    "markdown": "sage.md",
+    "github": "https://github.com/Michaelexe/S.A.G.E.",
+    "live": "https://sage-clubs.vercel.app",
+    "screenshots": [
+      "sage/1.webp",
+      "sage/2.webp",
+      "sage/3.webp",
+      "sage/4.webp",
+      "sage/5.webp",
+      "sage/6.webp",
+      "sage/7.webp",
+      "sage/8.webp"
+    ]
+  },
+  {
+    "name": "JP Handwriting - vialab",
+    "stack": ["React", "Firebase", "Canvas API"],
+    "description": "A hiragana practice app for a university research lab: learners spell words by handwriting each character, which a recognition model reads, with hints and anonymous research logging.",
+    "image": "jp-handwriting.svg",
+    "markdown": "jp-handwriting.md",
+    "screenshots": [
+      "jp-handwriting/1.webp",
+      "jp-handwriting/2.webp",
+      "jp-handwriting/3.webp",
+      "jp-handwriting/4.webp",
+      "jp-handwriting/5.webp",
+      "jp-handwriting/6.webp"
+    ]
+  },
+  {
+    "name": "HealthSync - HackHive 2025",
+    "stack": ["Next.js", "Together AI", "Llama 3.3"],
+    "description": "An AI medical-intake assistant that interviews patients like a nurse, one question at a time, by voice or text, and builds a structured SOAP chart in real time from the conversation.",
+    "image": "healthsync.webp",
+    "markdown": "healthsync.md",
+    "github": "https://github.com/Michaelexe/HealthSync",
+    "screenshots": [
+      "healthsync/1.webp",
+      "healthsync/2.webp",
+      "healthsync/3.webp",
+      "healthsync/4.webp",
+      "healthsync/5.webp"
+    ]
+  },
+  {
+    "name": "Level Up - HackHive 2024",
+    "stack": ["React", "Express", "PostgreSQL", "Azure"],
+    "description": "A social platform for mind-body health where people ask for advice and share their wins, built around keeping the community positive. Includes a prototype of Azure AI Content Safety moderation.",
+    "image": "level-up.webp",
+    "markdown": "level-up.md",
+    "screenshots": [
+      "level-up/1.webp",
+      "level-up/2.webp",
+      "level-up/3.webp",
+      "level-up/4.webp",
+      "level-up/5.webp",
+      "level-up/6.webp"
     ]
   },
   {
@@ -135,7 +172,10 @@
     "screenshots": [
       "easyconnect/1.webp",
       "easyconnect/2.webp",
-      "easyconnect/3.webp"
+      "easyconnect/3.webp",
+      "easyconnect/4.webp",
+      "easyconnect/5.webp",
+      "easyconnect/6.webp"
     ]
   }
 ]
