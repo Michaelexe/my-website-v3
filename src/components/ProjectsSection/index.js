@@ -51,7 +51,10 @@ function ProjectsSection() {
             <SwiperSlide key={projects[0].name} className="project-page">
               {projects.map((project) => (
                 <div key={project.name} className="project-slide">
-                  <Link className="project-card" to={`/project/${project.name}`}>
+                  <Link
+                    className="project-card"
+                    to={`/project/${project.name}`}
+                  >
                     <div className="project-card__text">
                       <h2>{project.name}</h2>
                       <p>{project.description}</p>
