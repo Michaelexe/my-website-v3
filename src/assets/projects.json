@@ -5,7 +5,12 @@
     "description": "A hyperlocal eCommerce platform that allows local stores to sell their products online to customers around them. Integrated payment services, Elastic Search, maps, and more!",
     "image": "locaro.jpg",
     "markdown": "locaro.md",
-    "screenshots": ["locaro/1.webp", "locaro/2.webp", "locaro/3.webp"],
+    "screenshots": [
+      "locaro/1.webp",
+      "locaro/2.webp",
+      "locaro/3.webp",
+      "locaro/4.webp"
+    ],
     "videoLink": "https://www.youtube.com/embed/MJAl7PDZScc"
   },
   {
@@ -19,8 +24,7 @@
       "fitchek/2.webp",
       "fitchek/3.webp",
       "fitchek/4.webp",
-      "fitchek/5.webp",
-      "fitchek/6.webp"
+      "fitchek/5.webp"
     ]
   },
   {
@@ -32,20 +36,11 @@
     "live": "https://syncspace.michaelexe.com",
     "videoLink": "https://www.youtube.com/embed/VJWCWWJ5FTs",
     "screenshots": [
-      "sync-space/web-1.webp",
-      "sync-space/web-2.webp",
-      "sync-space/web-3.webp",
-      "sync-space/web-4.webp",
-      "sync-space/web-5.webp",
-      "sync-space/web-6.webp",
-      "sync-space/web-7.webp",
-      "sync-space/web-8.webp",
-      "sync-space/web-9.webp",
-      "sync-space/web-10.webp",
-      "sync-space/mobile-1.webp",
-      "sync-space/mobile-2.webp",
-      "sync-space/mobile-3.webp",
-      "sync-space/mobile-4.webp"
+      "sync-space/1.webp",
+      "sync-space/2.webp",
+      "sync-space/3.webp",
+      "sync-space/4.webp",
+      "sync-space/5.webp"
     ]
   },
   {
@@ -60,11 +55,7 @@
       "sage/1.webp",
       "sage/2.webp",
       "sage/3.webp",
-      "sage/4.webp",
-      "sage/5.webp",
-      "sage/6.webp",
-      "sage/7.webp",
-      "sage/8.webp"
+      "sage/4.webp"
     ]
   },
   {
@@ -72,7 +63,12 @@
     "stack": ["React", "Firebase", "Canvas API"],
     "description": "A hiragana practice app for a university research lab: learners spell words by handwriting each character, which a recognition model reads, with hints and anonymous research logging.",
     "image": "jp-handwriting.svg",
-    "markdown": "jp-handwriting.md"
+    "markdown": "jp-handwriting.md",
+    "screenshots": [
+      "jp-handwriting/1.webp",
+      "jp-handwriting/2.webp",
+      "jp-handwriting/3.webp"
+    ]
   },
   {
     "name": "HealthSync - HackHive 2025",
@@ -80,14 +76,24 @@
     "description": "An AI medical-intake assistant that interviews patients like a nurse, one question at a time, by voice or text, and builds a structured SOAP chart in real time from the conversation.",
     "image": "healthsync.webp",
     "markdown": "healthsync.md",
-    "github": "https://github.com/Michaelexe/HealthSync"
+    "github": "https://github.com/Michaelexe/HealthSync",
+    "screenshots": [
+      "healthsync/1.webp",
+      "healthsync/2.webp",
+      "healthsync/3.webp"
+    ]
   },
   {
     "name": "Level Up - HackHive 2024",
     "stack": ["React", "Express", "PostgreSQL", "Azure"],
     "description": "A social platform for mind-body health where people ask for advice and share their wins, built around keeping the community positive. Includes a prototype of Azure AI Content Safety moderation.",
     "image": "level-up.webp",
-    "markdown": "level-up.md"
+    "markdown": "level-up.md",
+    "screenshots": [
+      "level-up/1.webp",
+      "level-up/2.webp",
+      "level-up/3.webp"
+    ]
   },
   {
     "name": "CJS Performance - Website",
@@ -125,6 +131,11 @@
     "description": "A mobile and desktop app that lets you control your computer from your phone over WebSockets: adjust volume and brightness, open apps, and play music.",
     "image": "easyconnect.webp",
     "markdown": "easyconnect.md",
-    "github": "https://github.com/Michaelexe/EasyConnect"
+    "github": "https://github.com/Michaelexe/EasyConnect",
+    "screenshots": [
+      "easyconnect/1.webp",
+      "easyconnect/2.webp",
+      "easyconnect/3.webp"
+    ]
   }
 ]
