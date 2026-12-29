@@ -11,6 +11,16 @@ const SETTLE = 300;
 
 let stop = () => {};
 
+/**
+ * What to scroll to for a home-page section: its opening tag, since the section
+ * itself starts with a tall gap. The intro is the top of the page.
+ */
+export function findSection(id) {
+  const section = document.getElementById(id);
+  if (!section || id === "firstPage") return section;
+  return section.querySelector(".HTMLTags") || section;
+}
+
 export function getElementTop(element, root) {
   const margin = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
   const top =

@@ -13,6 +13,15 @@
   --color-5: #f72585;
   /* vertical space above each home-page section (128px on mobile) */
   --section-gap: 160px;
+  /* where a section's opening tag stops when a link scrolls to it: just below
+     the navbar */
+  --section-stop: 90px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --section-stop: 70px;
+  }
 }
 
 body {
@@ -84,6 +93,7 @@ body {
   color: var(--color-5);
   font-weight: 400;
   margin: 1vh 0px;
+  scroll-margin-top: var(--section-stop);
   text-shadow: 0px 0px 2px rgba(247, 37, 133, 0.3);
 }
 
@@ -125,8 +135,11 @@ hr {
   min-height: 0;
 }
 
-/* Guitar is the last section: space below it before the page ends. */
+/* Guitar is the last section: space below it before the page ends, and on tall
+   screens enough height for its opening tag to reach --section-stop. */
 #blur-wrapper #guitar {
+  align-items: flex-start;
+  min-height: calc(100dvh + var(--section-gap) + 1vh - var(--section-stop));
   padding-bottom: var(--section-gap);
 }
 

@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 
-import scrollToElement from "../scrollToElement";
+import scrollToElement, { findSection } from "../scrollToElement";
 
 // Scroll to a section on the main page. Works from any route: if we're on a
 // sub-page (project/guitar), open home and let AnimatedRoutes start it there.
@@ -13,7 +13,7 @@ export default function useJumpTo() {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (location.pathname === "/") {
-      scrollToElement(document.getElementById(id));
+      scrollToElement(findSection(id));
     } else {
       navigate("/", { state: { scrollTo: id } });
     }

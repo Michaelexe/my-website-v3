@@ -115,47 +115,99 @@ body.nav-hidden .navbar:not(:focus-within) {
     background-color: var(--color-1);
     opacity: 0;
     visibility: hidden;
+    /* on closing, the strings leave first */
     transition:
-      opacity 180ms ease,
-      visibility 0s 180ms;
+      opacity 160ms ease 90ms,
+      visibility 0s 250ms;
   }
 
   .phoneMenu.open {
     opacity: 1;
     visibility: visible;
-    transition: opacity 180ms ease;
+    transition: opacity 120ms ease;
+  }
+
+  /* closing: don't catch taps meant for the page */
+  .phoneMenu:not(.open) {
+    pointer-events: none;
   }
 
   /* five links between six strings, thinnest to thickest */
   .phoneMenu nav {
     position: relative;
     flex-shrink: 0;
-    padding-top: 1px;
   }
 
-  .phoneMenu nav::before,
-  .phoneMenu nav a::after {
-    content: "";
+  /* one unit is 1% of the width across and 1px down (see strum.js) */
+  .menuString {
     position: absolute;
     left: 0;
-    right: -20px;
     bottom: 0;
-    height: var(--string, 1px);
-    background: linear-gradient(90deg, #3e79cc, rgba(62, 121, 204, 0.25));
+    width: calc(100% + 20px);
+    height: 1px;
+    overflow: visible;
+    pointer-events: none;
     transform: scaleX(0);
-    transform-origin: left;
+    transform-origin: right;
+    transition: transform 200ms cubic-bezier(0.5, 0, 0.8, 0.4);
   }
 
-  .phoneMenu nav::before {
+  .phoneMenu nav > .menuString {
     top: 0;
     bottom: auto;
   }
 
-  .phoneMenu.open nav::before,
-  .phoneMenu.open nav a::after {
+  .menuString path {
+    fill: none;
+    stroke: url(#menuStringColor);
+    stroke-width: var(--string);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .menuString .menuString__blur {
+    fill: #3e79cc;
+    stroke: none;
+  }
+
+  /* they shoot out from the left, just ahead of the pick */
+  .phoneMenu.open .menuString {
     transform: none;
-    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.3, 1);
-    transition-delay: calc(var(--row, 0) * 35ms);
+    transform-origin: left;
+    transition: transform 260ms cubic-bezier(0.1, 0.8, 0.3, 1);
+    transition-delay: var(--shoot);
+  }
+
+  .menuPick {
+    position: absolute;
+    top: 0;
+    left: 78%;
+    width: 34px;
+    height: 40px;
+    margin: -20px 0 0 -17px;
+    overflow: visible;
+    fill: var(--color-5);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .phoneMenu nav a > span {
+    opacity: 0;
+    transition: opacity 90ms ease;
+  }
+
+  .phoneMenu.open nav a > span {
+    opacity: 1;
+    transition: none;
+    animation: menuLinkIn 420ms cubic-bezier(0.2, 1.5, 0.4, 1) var(--strike)
+      backwards;
+  }
+
+  @keyframes menuLinkIn {
+    from {
+      opacity: 0;
+      transform: translate(-14px, -10px);
+    }
   }
 
   .phoneMenu nav a {
@@ -176,9 +228,15 @@ body.nav-hidden .navbar:not(:focus-within) {
     outline: none;
   }
 
-  .phoneMenu nav a:active::after,
-  .phoneMenu nav a:focus-visible::after {
-    background: var(--color-5);
+  .phoneMenu nav a:active .menuString path,
+  .phoneMenu nav a:focus-visible .menuString path {
+    stroke: var(--color-5);
+  }
+
+  .phoneMenu nav a:active .menuString .menuString__blur,
+  .phoneMenu nav a:focus-visible .menuString .menuString__blur {
+    fill: var(--color-5);
+    stroke: none;
   }
 
   .phoneMenu__socials {
@@ -187,12 +245,30 @@ body.nav-hidden .navbar:not(:focus-within) {
     margin-top: auto;
     padding-top: 24px;
   }
+
+  .phoneMenu.open .phoneMenu__socials {
+    animation: menuSocialsIn 300ms ease 420ms backwards;
+  }
+
+  @keyframes menuSocialsIn {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
 @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
-  .phoneMenu.open nav::before,
-  .phoneMenu.open nav a::after,
+  .phoneMenu,
+  .phoneMenu.open,
+  .menuString,
+  .phoneMenu.open .menuString,
+  .phoneMenu nav a > span,
   .menuButton span {
     transition: none;
+  }
+
+  .phoneMenu.open nav a > span,
+  .phoneMenu.open .phoneMenu__socials {
+    animation: none;
   }
 }

@@ -11,7 +11,7 @@ import MainPage from "../pages/MainPage/index.js";
 import GuitarPage from "../pages/GuitarPage/index.js";
 import ProjectPage from "../pages/ProjectPage/index.js";
 import { recordPage } from "../hooks/useGoHome";
-import { getElementTop, stopScrolling } from "../scrollToElement";
+import { findSection, getElementTop, stopScrolling } from "../scrollToElement";
 
 // How long to keep re-applying the starting scroll position while the page
 // finishes laying out (images, swiper, etc.) and can't scroll that far yet.
@@ -25,8 +25,7 @@ const WHEEL_GRACE = 300;
 function getStart(location, saved, root) {
   if (typeof saved === "number") return saved;
   const id = location.state?.scrollTo || location.hash.slice(1);
-  const section =
-    location.pathname === "/" && id ? document.getElementById(id) : null;
+  const section = location.pathname === "/" && id ? findSection(id) : null;
   return section ? getElementTop(section, root) : 0;
 }
 

@@ -6,6 +6,7 @@ import JumpLinks from "../JumpLinks/index.js";
 import LogoMark from "../LogoMark";
 import useJumpTo from "../../hooks/useJumpTo";
 import useMediaQuery from "../../hooks/useMediaQuery";
+import { MenuPick, MenuString, strikeTime, useStrum } from "./strum";
 import { BOOKING_URL, openBooking } from "../BookingModal";
 
 import "./styles.css";
@@ -17,19 +18,19 @@ const MENU_LINKS = [
   { id: "guitar", label: "Guitar" },
 ];
 
-// the strings under the links get thicker on the way down
-const row = (index) => ({
-  "--row": index + 1,
-  "--string": `${1.5 + index * 0.5}px`,
-});
+// each link comes in as the pick hits the string above it
+const row = (index) => ({ "--strike": `${strikeTime(index)}ms` });
 
 function Navbar({ navbarRef }) {
   const [menu, setMenu] = useState(false);
   const small = useMediaQuery("(max-width: 900px)");
   const open = menu && small;
   const buttonRef = useRef(null);
+  const linksRef = useRef(null);
   const location = useLocation();
   const jumpTo = useJumpTo();
+
+  useStrum(linksRef, open);
 
   // e.g. the phone's back gesture while the menu is open
   useEffect(() => setMenu(false), [location.key, small]);
@@ -82,7 +83,8 @@ function Navbar({ navbarRef }) {
         <SocialLinks className="socialLinksDiv" />
       </div>
       <div id="phoneMenu" className={`phoneMenu ${open ? "open" : ""}`}>
-        <nav aria-label="Menu">
+        <nav aria-label="Menu" ref={linksRef}>
+          <MenuString index={0} />
           {MENU_LINKS.map(({ id, label }, index) => (
             <a
               key={id}
@@ -93,7 +95,8 @@ function Navbar({ navbarRef }) {
                 jumpTo(e, id);
               }}
             >
-              {label}
+              <span>{label}</span>
+              <MenuString index={index + 1} />
             </a>
           ))}
           <a
@@ -104,8 +107,10 @@ function Navbar({ navbarRef }) {
               openBooking(e);
             }}
           >
-            Contact
+            <span>Contact</span>
+            <MenuString index={MENU_LINKS.length + 1} />
           </a>
+          <MenuPick />
         </nav>
         <SocialLinks className="phoneMenu__socials" />
       </div>
