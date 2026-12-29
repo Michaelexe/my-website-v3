@@ -8,6 +8,7 @@ import remarkGfm from "remark-gfm";
 
 import projects from "../../assets/projects.json";
 import useMediaQuery from "../../hooks/useMediaQuery";
+import scrollToElement from "../../scrollToElement";
 import BackButton from "../../components/BackButton";
 import ProjectVideo from "./ProjectVideo";
 import ScreenshotViewer from "./ScreenshotViewer";
@@ -177,10 +178,7 @@ function ProjectPage() {
   }, [headings]);
 
   const scrollToHeading = (id) => {
-    findHeading(articleRef.current, id)?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+    scrollToElement(findHeading(articleRef.current, id));
   };
 
   const renderToc = (onPick) => (

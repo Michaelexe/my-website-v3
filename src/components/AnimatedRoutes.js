@@ -11,6 +11,7 @@ import MainPage from "../pages/MainPage/index.js";
 import GuitarPage from "../pages/GuitarPage/index.js";
 import ProjectPage from "../pages/ProjectPage/index.js";
 import { recordPage } from "../hooks/useGoHome";
+import { getElementTop, stopScrolling } from "../scrollToElement";
 
 // How long to keep re-applying the starting scroll position while the page
 // finishes laying out (images, swiper, etc.) and can't scroll that far yet.
@@ -26,12 +27,7 @@ function getStart(location, saved, root) {
   const id = location.state?.scrollTo || location.hash.slice(1);
   const section =
     location.pathname === "/" && id ? document.getElementById(id) : null;
-  if (!section) return 0;
-  return (
-    section.getBoundingClientRect().top -
-    root.getBoundingClientRect().top +
-    root.scrollTop
-  );
+  return section ? getElementTop(section, root) : 0;
 }
 
 function AnimatedRoutes() {
@@ -43,6 +39,7 @@ function AnimatedRoutes() {
     recordPage(location.pathname);
     const root = document.getElementById("root");
     if (!root) return undefined;
+    stopScrolling();
     const scrollPositions = scrollPositionsRef.current;
 
     // During the transition the outgoing page is still in the DOM. Pop it
