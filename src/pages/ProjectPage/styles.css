@@ -3,7 +3,7 @@
   justify-content: center;
   min-height: 100vh;
   background-color: rgba(1, 22, 39, 0.9);
-  padding: 90px 0px;
+  padding: 90px 0 calc(90px + var(--end-room, 0px));
 }
 
 .project-page-container {
@@ -311,7 +311,21 @@
   font-size: 14px;
   color: var(--color-3);
   transition: color 0.2s ease;
+}
+
+.toc-list button {
+  width: 100%;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
+}
+
+.toc-list button:focus-visible {
+  outline: 2px solid var(--color-5);
+  outline-offset: 2px;
 }
 
 .toc-list li:hover {
@@ -399,10 +413,10 @@
   }
 }
 
-/* ---- phones: single column, project list as a row of chips ---- */
+/* ---- phones: single column, project list as a dropdown ---- */
 @media (max-width: 899px) {
   .projects-page {
-    padding: 70px 0 48px;
+    padding: 70px 0 calc(48px + var(--end-room, 0px));
   }
 
   .project-page-container {
@@ -415,46 +429,48 @@
     position: static;
     flex-direction: row;
     align-items: center;
-    gap: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 4px 0;
-    margin: 0 -16px;
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  .project-list::-webkit-scrollbar {
-    display: none;
-  }
-
-  .project-list h3 {
-    display: none;
+    gap: 10px;
   }
 
   .project-back-button {
-    flex-shrink: 0;
     margin-bottom: 0;
-    align-self: center;
+    align-self: stretch;
   }
 
-  .project-list a {
-    flex-shrink: 0;
-    width: auto;
-    font-size: 14px;
-    padding: 6px 12px;
-    border: 1px solid rgba(161, 228, 241, 0.3);
+  /* 16px text, or iPhones zoom in on it */
+  .project-select {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 40px 0 16px;
+    border: 1px solid rgba(161, 228, 241, 0.4);
     border-radius: 999px;
+    appearance: none;
+    background: rgba(17, 34, 64, 0.85)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f72585' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E")
+      no-repeat right 16px center / 12px;
+    color: var(--color-3);
+    font: 600 16px Montserrat, sans-serif;
+    text-overflow: ellipsis;
+    cursor: pointer;
   }
 
-  .project-list a:hover {
-    font-size: 14px;
+  .project-select:focus-visible {
+    outline: 2px solid var(--color-5);
+    outline-offset: 2px;
   }
 
-  .project-list .active {
-    font-size: 14px;
-    border-color: var(--color-5);
-    background-color: rgba(247, 37, 133, 0.12);
+  .project-select option {
+    background-color: var(--color-2);
+  }
+
+  /* easier to hit with a thumb */
+  .toc-collapsible .toc-list {
+    gap: 0;
+  }
+
+  .toc-collapsible .toc-list button {
+    padding: 10px 0;
   }
 
   .project-description {

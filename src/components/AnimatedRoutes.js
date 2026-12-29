@@ -12,9 +12,27 @@ import GuitarPage from "../pages/GuitarPage/index.js";
 import ProjectPage from "../pages/ProjectPage/index.js";
 import { recordPage } from "../hooks/useGoHome";
 
-// How long to keep re-applying a restored scroll position while the page
+// How long to keep re-applying the starting scroll position while the page
 // finishes laying out (images, swiper, etc.) and can't scroll that far yet.
 const RESTORE_TIMEOUT = 700;
+// A trackpad keeps sending wheel events for a moment after a swipe. Those left
+// over from the last page shouldn't count as scrolling this one.
+const WHEEL_GRACE = 300;
+
+// Where the page should start: where it was left, for back/forward; otherwise
+// the section a menu link asked for (from a sub-page, or "/#id" in a new tab).
+function getStart(location, saved, root) {
+  if (typeof saved === "number") return saved;
+  const id = location.state?.scrollTo || location.hash.slice(1);
+  const section =
+    location.pathname === "/" && id ? document.getElementById(id) : null;
+  if (!section) return 0;
+  return (
+    section.getBoundingClientRect().top -
+    root.getBoundingClientRect().top +
+    root.scrollTop
+  );
+}
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -45,8 +63,9 @@ function AnimatedRoutes() {
     }
 
     const saved = scrollPositions[location.key];
-    const target =
-      navigationType === "POP" && typeof saved === "number" ? saved : 0;
+    const getTarget = () =>
+      getStart(location, navigationType === "POP" ? saved : undefined, root);
+    const target = getTarget();
     root.scrollTop = target;
 
     // While the page settles (swiper grid initialising, images loading) its
@@ -55,14 +74,16 @@ function AnimatedRoutes() {
     let rafId = 0;
     let cancelled = false;
     const userEvents = ["wheel", "touchstart", "keydown", "pointerdown"];
-    const cancel = () => {
+    const start = performance.now();
+    const cancel = (e) => {
+      if (e.type === "wheel" && performance.now() - start < WHEEL_GRACE) return;
       cancelled = true;
     };
     if (target > 0) {
-      const start = performance.now();
       const hold = () => {
         if (cancelled) return;
-        if (Math.abs(root.scrollTop - target) > 1) root.scrollTop = target;
+        const top = getTarget();
+        if (Math.abs(root.scrollTop - top) > 1) root.scrollTop = top;
         if (performance.now() - start < RESTORE_TIMEOUT) {
           rafId = requestAnimationFrame(hold);
         }
