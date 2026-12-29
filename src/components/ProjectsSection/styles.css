@@ -52,22 +52,19 @@
   padding: 20px 5px 40px 5px !important;
 }
 
-/* Space between the two rows of cards. Swiper's grid sets this as an inline
-   margin-top on second-row slides, but drops it after a breakpoint change
-   (resize / rotation), so cards ended up touching. Use a CSS gap instead. */
-.projects-swiper .swiper-wrapper {
-  row-gap: 30px;
-}
-
-.projects-swiper .project-slide {
-  margin-top: 0 !important;
+/* One page of cards: two equal rows, one column on phones and two above. */
+.projects-swiper .project-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  height: auto;
 }
 
 .project-slide {
   border-radius: 10px;
   background-color: var(--color-2);
-  height: auto !important;
-  transition: all 100ms ease-in !important;
+  transition: all 100ms ease-in;
 }
 
 .project-slide:hover {
@@ -154,8 +151,8 @@
 }
 
 @media (max-width: 900px) {
-  .projects-swiper .swiper-wrapper {
-    row-gap: 18px;
+  .projects-swiper .project-page {
+    gap: 18px;
   }
 
   .project-card {
@@ -181,5 +178,11 @@
 
   .project-slide {
     min-height: 260px;
+  }
+}
+
+@media (max-width: 899px) {
+  .projects-swiper .project-page {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
