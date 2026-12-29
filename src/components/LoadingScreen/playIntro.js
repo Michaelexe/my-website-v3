@@ -283,6 +283,8 @@ export default function playIntro(screen) {
       start = now;
       typed.style.visibility = "hidden";
       screen.appendChild(canvas);
+      // the canvas paints its own navy, and opens it up to show the page
+      screen.style.backgroundColor = "transparent";
     }
     const t = (now - start) / 1000;
     if (!strummed && t >= LAUNCH) {
