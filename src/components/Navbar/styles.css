@@ -20,10 +20,16 @@ body.nav-hidden .navbar:not(:focus-within) {
   transform: translateY(-100%);
 }
 
-.navbar img {
+.navbar .logoMark {
   height: 70%;
-  position: relative;
-  display: none;
+  aspect-ratio: 1/1;
+  flex-shrink: 0;
+  margin-left: 20px;
+}
+
+/* the loading screen brings the logo in itself */
+.loading .navbar .logoMark {
+  visibility: hidden;
 }
 
 .navbar__menu {
@@ -102,8 +108,8 @@ body.nav-hidden .navbar:not(:focus-within) {
 }
 
 @media (max-width: 900px) {
-  .navbar img {
-    display: block;
+  .navbar .logoMark {
+    margin-left: 0;
   }
 
   .navbar__menu {
