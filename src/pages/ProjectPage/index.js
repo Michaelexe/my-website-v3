@@ -1,13 +1,14 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, FreeMode } from "swiper/modules";
-import { NavLink, useParams } from "react-router-dom";
+import { NavLink, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import projects from "../../assets/projects.json";
 import useMediaQuery from "../../hooks/useMediaQuery";
+import scrollToElement from "../../scrollToElement";
 import BackButton from "../../components/BackButton";
 import ProjectVideo from "./ProjectVideo";
 import ScreenshotViewer from "./ScreenshotViewer";
@@ -24,52 +25,82 @@ const updateSnapping = (swiper) => {
   );
 };
 
+const toId = (title) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const findHeading = (article, id) =>
+  article?.querySelector(`#${CSS.escape(id)}`);
+
+const createHeadingRenderer =
+  (Tag) =>
+  ({ node, children, ...props }) => (
+    <Tag id={toId(children.toString())} {...props}>
+      {children}
+    </Tag>
+  );
+
+// Defined once: new functions on every render would make React rebuild every
+// heading each time the highlighted one changes, in the middle of a scroll.
+const markdownComponents = {
+  h1: createHeadingRenderer("h1"),
+  h2: createHeadingRenderer("h2"),
+  h3: createHeadingRenderer("h3"),
+  h4: createHeadingRenderer("h4"),
+  h5: createHeadingRenderer("h5"),
+  h6: createHeadingRenderer("h6"),
+  a: ({ node, children, ...props }) => (
+    <a {...props} target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  ),
+};
+
 function ProjectPage() {
   const { name } = useParams();
+  const navigate = useNavigate();
   const [currProject, setCurrProject] = useState();
   const [markdown, setMarkdown] = useState();
   const [headings, setHeadings] = useState([]);
   const [activeHeading, setActiveHeading] = useState("");
   const [openScreenshot, setOpenScreenshot] = useState(null);
   const swiperRef = useRef(null);
-  const headingElementsRef = useRef({});
-  const projectListRef = useRef(null);
+  const pageRef = useRef(null);
+  const articleRef = useRef(null);
   const tocDetailsRef = useRef(null);
   // tablets/phones: table of contents collapses into the article
   const compactToc = useMediaQuery("(max-width: 1199px)");
-  // phones: the project list becomes a horizontal row of chips
+  // phones: the project list becomes a dropdown
   const isPhone = useMediaQuery("(max-width: 899px)");
 
-  // keep the current project's chip in view (without scrolling the page)
+  // room below the article so that even its last heading can reach the top
   useEffect(() => {
-    const list = projectListRef.current;
-    if (!isPhone || !list) return;
-    const active = list.querySelector("a.active");
-    if (!active) return;
-    const left =
-      active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
-    list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-  }, [name, isPhone]);
+    const root = document.getElementById("root");
+    const page = pageRef.current;
+    const article = articleRef.current;
+    if (!root || !article || !headings.length) return undefined;
 
-  const createHeadingRenderer =
-    (Tag) =>
-    ({ node, ...props }) => {
-      const id = props.children
-        .toString()
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
-
-      return (
-        <Tag
-          id={id}
-          ref={(element) => (headingElementsRef.current[id] = element)}
-          {...props}
-        >
-          {props.children}
-        </Tag>
-      );
+    const update = () => {
+      const last = findHeading(article, headings[headings.length - 1].id);
+      if (!last) return;
+      const below =
+        article.getBoundingClientRect().bottom -
+        last.getBoundingClientRect().top;
+      const margin = parseFloat(getComputedStyle(last).scrollMarginTop);
+      const room = Math.max(0, root.clientHeight - margin - below);
+      page.style.setProperty("--end-room", `${Math.ceil(room)}px`);
     };
+
+    const observer = new ResizeObserver(update);
+    observer.observe(article);
+    observer.observe(root);
+    return () => {
+      observer.disconnect();
+      page.style.removeProperty("--end-room");
+    };
+  }, [headings]);
 
   useEffect(() => {
     const project = projects.find((p) => p.name === name);
@@ -90,10 +121,7 @@ function ProjectPage() {
           while ((match = headingRegex.exec(text)) !== null) {
             const level = match[0].indexOf(" ");
             const title = match[1];
-            const id = title
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, "-")
-              .replace(/^-|-$/g, "");
+            const id = toId(title);
             extractedHeadings.push({ level, title, id });
           }
           setHeadings(extractedHeadings);
@@ -121,7 +149,7 @@ function ProjectPage() {
       let currentHeadingId = headings[0]?.id || "";
 
       headings.forEach((heading) => {
-        const element = headingElementsRef.current[heading.id];
+        const element = findHeading(articleRef.current, heading.id);
         if (!element) return;
 
         const elementTop =
@@ -150,35 +178,64 @@ function ProjectPage() {
   }, [headings]);
 
   const scrollToHeading = (id) => {
-    const element = headingElementsRef.current[id];
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    scrollToElement(findHeading(articleRef.current, id));
   };
+
+  const renderToc = (onPick) => (
+    <ul className="toc-list">
+      {headings.map((heading, index) => (
+        <li
+          key={`heading-${index}`}
+          className={activeHeading === heading.id ? "active" : ""}
+          style={{ marginLeft: `${(heading.level - 1) * 15}px` }}
+        >
+          <button type="button" onClick={() => onPick(heading.id)}>
+            {heading.title}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     <motion.div
       className="projects-page"
+      ref={pageRef}
       initial={{ x: "100%" }}
       animate={{ x: 0 }}
       exit={{ x: "100%" }}
       transition={{ duration: 0.2 }}
     >
       <div className="project-page-container">
-        <div className="project-list" ref={projectListRef}>
+        <div className="project-list">
           <BackButton className="project-back-button" />
-          <h3>Projects</h3>
-          {projects.map((project) => {
-            return (
-              <NavLink key={project.name} to={`/project/${project.name}`}>
-                {project.name}
-              </NavLink>
-            );
-          })}
+          {isPhone ? (
+            <select
+              className="project-select"
+              aria-label="Project"
+              value={currProject?.name ?? ""}
+              onChange={(e) => navigate(`/project/${e.target.value}`)}
+            >
+              {!currProject && <option value="">Choose a project</option>}
+              {projects.map((project) => (
+                <option key={project.name}>{project.name}</option>
+              ))}
+            </select>
+          ) : (
+            <>
+              <h3>Projects</h3>
+              {projects.map((project) => (
+                <NavLink key={project.name} to={`/project/${project.name}`}>
+                  {project.name}
+                </NavLink>
+              ))}
+            </>
+          )}
         </div>
         {currProject ? (
           <motion.div
             className="project-description"
+            ref={articleRef}
             key={currProject?.name}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -211,21 +268,10 @@ function ProjectPage() {
             {compactToc && headings?.length > 0 && (
               <details className="toc-collapsible" ref={tocDetailsRef}>
                 <summary>On this page</summary>
-                <ul className="toc-list">
-                  {headings.map((heading, index) => (
-                    <li
-                      key={`heading-${index}`}
-                      className={activeHeading === heading.id ? "active" : ""}
-                      style={{ marginLeft: `${(heading.level - 1) * 15}px` }}
-                      onClick={() => {
-                        if (tocDetailsRef.current) tocDetailsRef.current.open = false;
-                        scrollToHeading(heading.id);
-                      }}
-                    >
-                      {heading.title}
-                    </li>
-                  ))}
-                </ul>
+                {renderToc((id) => {
+                  if (tocDetailsRef.current) tocDetailsRef.current.open = false;
+                  scrollToHeading(id);
+                })}
               </details>
             )}
             {(currProject?.videoLink || currProject?.screenshots) && (
@@ -289,19 +335,7 @@ function ProjectPage() {
             )}
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
-              components={{
-                h1: createHeadingRenderer("h1"),
-                h2: createHeadingRenderer("h2"),
-                h3: createHeadingRenderer("h3"),
-                h4: createHeadingRenderer("h4"),
-                h5: createHeadingRenderer("h5"),
-                h6: createHeadingRenderer("h6"),
-                a: ({ node, children, ...props }) => (
-                  <a {...props} target="_blank" rel="noreferrer">
-                    {children}
-                  </a>
-                ),
-              }}
+              components={markdownComponents}
             >
               {markdown}
             </ReactMarkdown>
@@ -310,18 +344,7 @@ function ProjectPage() {
         {!compactToc && currProject && headings?.length > 0 && (
           <div className="project-table">
             <h3>Table of Contents</h3>
-            <ul className="toc-list">
-              {headings.map((heading, index) => (
-                <li
-                  key={`heading-${index}`}
-                  className={activeHeading === heading.id ? "active" : ""}
-                  style={{ marginLeft: `${(heading.level - 1) * 15}px` }}
-                  onClick={() => scrollToHeading(heading.id)}
-                >
-                  {heading.title}
-                </li>
-              ))}
-            </ul>
+            {renderToc(scrollToHeading)}
           </div>
         )}
       </div>
