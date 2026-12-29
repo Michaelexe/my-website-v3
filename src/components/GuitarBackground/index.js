@@ -245,7 +245,7 @@ function GuitarBackground() {
 
       const mobile = W < 800;
       cx = W / 2;
-      cy = H * (mobile ? 0.86 : 0.8);
+      cy = H * (mobile ? 0.76 : 0.8);
       spacing = Math.max(13, Math.min(26, H * 0.028));
       L = W / cos + 120;
 
@@ -599,6 +599,10 @@ function GuitarBackground() {
       pointer = p;
       lastPointerTime = now;
     };
+    // the loading screen asks for a chord as it opens up the page
+    const onStrum = () => {
+      nextChordAt = performance.now();
+    };
     const onPointerLeave = () => {
       pointer = null;
     };
@@ -615,6 +619,7 @@ function GuitarBackground() {
     layout();
     draw();
     window.addEventListener("resize", onResize);
+    window.addEventListener("strum", onStrum);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     document.addEventListener("pointerleave", onPointerLeave);
     rafId = requestAnimationFrame(loop);
@@ -623,6 +628,7 @@ function GuitarBackground() {
       cancelAnimationFrame(rafId);
       clearTimeout(resizeTimer);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("strum", onStrum);
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerleave", onPointerLeave);
     };

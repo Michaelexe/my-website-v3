@@ -2,11 +2,11 @@ import React, { useRef, useState } from "react";
 
 import SocialLinks from "../SocialLinks/index.js";
 import JumpLinks from "../JumpLinks/index.js";
+import LogoMark from "../LogoMark";
 import useJumpTo from "../../hooks/useJumpTo";
 import { BOOKING_URL, openBooking } from "../BookingModal";
 
 import "./styles.css";
-import logo from "../../assets/logo.png";
 
 function Navbar({ navbarRef }) {
   const [menu, setMenu] = useState(false);
@@ -16,7 +16,7 @@ function Navbar({ navbarRef }) {
   return (
     <>
       <div className="navbar flex" ref={navbarRef}>
-        <img src={logo} alt="" />
+        <LogoMark />
         <svg
           xmlns="http://www.w3.org/2000/svg"
           x="0px"

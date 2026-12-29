@@ -20,7 +20,8 @@
     <meta property="og:image:height" content="930" />
 
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="144x144" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
@@ -34,9 +35,102 @@
       rel="stylesheet"
     />
     <title>Michael Ispahani</title>
+
+    <!--
+      Loading screen. It is here, not in the app, so it is up before the app has
+      loaded. src/components/LoadingScreen plays it into the site.
+      It shows once per visit, only when the visit starts on the home page, and
+      not for people who ask for reduced motion.
+    -->
+    <style>
+      #loading {
+        display: none;
+        /* hides the page while it gets ready; the canvas takes over from this */
+        background-color: #011627;
+      }
+      /* on body only: a colour on html would hide the guitar behind the page */
+      .loading body {
+        background-color: #011627;
+      }
+      .loading #loading {
+        display: block;
+      }
+      #loading,
+      #loading canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 100;
+      }
+      #loading.leaving {
+        display: block;
+        opacity: 0;
+        transition: opacity 180ms ease-out;
+      }
+      #loading svg {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: min(46vmin, 34vh, 260px);
+        height: min(46vmin, 34vh, 260px);
+        overflow: visible;
+        fill: #a1e4f1;
+      }
+      #loading path {
+        animation: loading-type 1ms 80ms both;
+      }
+      #loading path + path {
+        animation-delay: 240ms;
+      }
+      #loading rect {
+        fill: #f72585;
+        animation: loading-blink 700ms 380ms steps(1) infinite;
+      }
+      @keyframes loading-type {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes loading-blink {
+        50% {
+          opacity: 0;
+        }
+      }
+    </style>
+    <script>
+      (function () {
+        var first = true;
+        try {
+          first = !sessionStorage.getItem("visited");
+          sessionStorage.setItem("visited", "1");
+        } catch (e) {}
+        if (
+          first &&
+          window.location.pathname === "/" &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.classList.add("loading");
+        }
+      })();
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="loading" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <path
+          d="M-10 61L11.56 39L14.5 36C15.7 34.78 17.1 33.35 18.89 31.52C23.62 26.7 30.74 19.43 35.71 14.36C36.82 13.22 37.94 12.09 39.3 11L39.3 35.29L13.8 61L39.3 86.71L39.3 111Z"
+        />
+        <path
+          d="M130 61L108.44 39L105.5 36C104.31 34.78 102.9 33.35 101.11 31.52C96.38 26.7 89.26 19.43 84.29 14.36C83.18 13.22 82.06 12.09 80.7 11L80.7 35.29L106.2 61L80.7 86.71L80.7 111Z"
+        />
+        <rect x="57" y="17" width="6" height="88" rx="2" />
+      </svg>
+    </div>
+    <script>
+      document.getElementById("loading").dataset.shownAt = performance.now();
+    </script>
     <div id="root"></div>
     <!--
       This HTML file is a template.

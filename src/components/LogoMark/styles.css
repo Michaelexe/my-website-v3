@@ -1,0 +1,17 @@
+.logoMark {
+  /* the brackets and the ring reach a little past the logo's own box */
+  overflow: visible;
+}
+
+.logoMark path {
+  fill: var(--color-3);
+}
+
+.logoMark .logoMark__pick {
+  fill: var(--color-5);
+}
+
+.logoMark__ring {
+  fill: none;
+  stroke: var(--color-5);
+}

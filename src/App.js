@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import AnimatedRoutes from "./components/AnimatedRoutes.js";
 import GuitarBackground from "./components/GuitarBackground";
 import BookingModal from "./components/BookingModal";
+import LoadingScreen from "./components/LoadingScreen";
 
 function App() {
   const navbarRef = useRef();
@@ -54,6 +55,7 @@ function App() {
         <AnimatedRoutes />
       </div>
       <BookingModal />
+      <LoadingScreen />
     </BrowserRouter>
   );
 }
