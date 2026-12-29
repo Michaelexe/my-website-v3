@@ -245,7 +245,7 @@ function GuitarBackground() {
 
       const mobile = W < 800;
       cx = W / 2;
-      cy = H * 0.8;
+      cy = H * (mobile ? 0.76 : 0.8);
       spacing = Math.max(13, Math.min(26, H * 0.028));
       L = W / cos + 120;
 

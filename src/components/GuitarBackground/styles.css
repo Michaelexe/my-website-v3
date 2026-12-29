@@ -8,6 +8,13 @@
   transition: opacity 400ms ease-in;
 }
 
+/* on phones the strings run behind the intro text, so keep them softer */
+@media (max-width: 800px) {
+  .guitar-bg {
+    opacity: 0.65;
+  }
+}
+
 body.scrolled .guitar-bg {
   opacity: 0.5;
 }
